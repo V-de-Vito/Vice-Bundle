@@ -32,16 +32,16 @@ All five apps share the same money, the same save and the same look.
 
 1. Download `Bundle-Vice.zip` from the [latest release](../../releases/latest).
 2. Extract the **whole** zip into a folder.
-3. Close the game, then double-click `INSTALLER.bat` and follow the steps.
+3. Close the game, then double-click `INSTALLER - INSTALL.bat`, choose your language (English or French) and follow the steps.
 4. Start the game, load your save and open the phone.
 
 ### Update
 
-Run `INSTALLER.bat` again. It looks for a new version of the bundle, of VISE and of Kerosene, and installs them. Your progress stays in your save.
+Run `INSTALLER - INSTALL.bat` again. It looks for a new version of the bundle, of VISE and of Kerosene, and installs them. Your progress stays in your save. This is also how you change the language.
 
 ### Uninstall
 
-Run `INSTALLER.bat` and choose **2**. VISE, Kerosene and your progress are kept.
+Run `INSTALLER - INSTALL.bat` and choose **2**. VISE, Kerosene and your progress are kept.
 
 ### Found a bug?
 
@@ -72,16 +72,16 @@ Les cinq applis partagent le même argent, la même sauvegarde et le même style
 
 1. Télécharge `Bundle-Vice.zip` dans la [dernière version](../../releases/latest).
 2. Extrais **tout** le zip dans un dossier.
-3. Ferme le jeu, double-clique sur `INSTALLER.bat` et suis les étapes.
+3. Ferme le jeu, double-clique sur `INSTALLER - INSTALL.bat`, choisis ta langue (français ou anglais) et suis les étapes.
 4. Lance le jeu, charge ta partie et sors le téléphone.
 
 ### Mise à jour
 
-Relance `INSTALLER.bat`. Il cherche une nouvelle version du bundle, de VISE et de Kerosene, puis les installe. Ta progression reste dans ta sauvegarde.
+Relance `INSTALLER - INSTALL.bat`. Il cherche une nouvelle version du bundle, de VISE et de Kerosene, puis les installe. Ta progression reste dans ta sauvegarde. C'est aussi comme ça qu'on change de langue.
 
 ### Désinstallation
 
-Lance `INSTALLER.bat` et choisis **2**. VISE, Kerosene et ta progression sont conservés.
+Lance `INSTALLER - INSTALL.bat` et choisis **2**. VISE, Kerosene et ta progression sont conservés.
 
 ### Un bug ?
 
