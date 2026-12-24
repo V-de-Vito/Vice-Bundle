@@ -15,7 +15,7 @@ Buy property, run a drug empire, collect cars, play golf or lose it all at the c
 
 | App | What you can do |
 | --- | --- |
-| **Vice Empire** | Deal, cook in your labs, take over gang territory, sell weapons, rob banks. Five levels, from street dealer to baron. |
+| **Vice Empire** | Deal, cook in your labs, take over gang territory, sell weapons, rob banks. Five levels, from street dealer to kingpin. |
 | **Vice Imo** | Buy, rent out and sell more than 650 homes, garages and shops. Decorate them or turn them into hideouts. |
 | **Vice Auto** | Buy new cars, or used ones that change every day. |
 | **Vice Garage** | Store, track, repair, insure and get your vehicles delivered. |
@@ -25,15 +25,15 @@ All five apps share the same money, the same save and the same look.
 
 ### What you need
 
-- GTA VI, build **1.0.2.1**, played offline with the **VODKA** runner.
+- GTA VI, build **1.0.2.1**, played offline with **VODKA**, **LARP** (Larp More Better) or **Coroq**. **Tequila** is supported too, but not tested in game yet.
 - Windows. VISE and Kerosene are included, you don't need to install them yourself.
 
 ### Install
 
 1. Download `Bundle-Vice.zip` from the [latest release](../../releases/latest).
 2. Extract the **whole** zip into a folder.
-3. Close the game, then double-click `INSTALLER - INSTALL.bat`, choose your language (English or French) and follow the steps.
-4. Start the game, load your save and open the phone.
+3. Close the game, then double-click `INSTALLER - INSTALL.bat`, choose your language (English or French), then your launcher: the installer finds it by itself.
+4. Start the game, load your save and open the phone. Vice Empire is on the first page, the other apps are on page 2: press Down on the D-pad.
 
 ### Update
 
@@ -65,15 +65,15 @@ Les cinq applis partagent le même argent, la même sauvegarde et le même style
 
 ### Ce qu'il te faut
 
-- GTA VI, version **1.0.2.1**, joué hors ligne avec le lanceur **VODKA**.
+- GTA VI, version **1.0.2.1**, joué hors ligne avec **VODKA**, **LARP** (Larp More Better) ou **Coroq**. **Tequila** est aussi pris en charge, mais pas encore testé en jeu.
 - Windows. VISE et Kerosene sont inclus, tu n'as pas à les installer toi-même.
 
 ### Installation
 
 1. Télécharge `Bundle-Vice.zip` dans la [dernière version](../../releases/latest).
 2. Extrais **tout** le zip dans un dossier.
-3. Ferme le jeu, double-clique sur `INSTALLER - INSTALL.bat`, choisis ta langue (français ou anglais) et suis les étapes.
-4. Lance le jeu, charge ta partie et sors le téléphone.
+3. Ferme le jeu, double-clique sur `INSTALLER - INSTALL.bat`, choisis ta langue (français ou anglais), puis ton lanceur : l'installateur le trouve tout seul.
+4. Lance le jeu, charge ta partie et sors le téléphone. Vice Empire est sur la première page, les autres applis sur la page 2 : flèche du bas.
 
 ### Mise à jour
 
