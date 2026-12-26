@@ -95,10 +95,10 @@ func donnees() string {
 func chargerReglages() {
 	json.Unmarshal([]byte(lire(filepath.Join(donnees(), "reglages.json"))), &regl)
 	if regl.Langue == "" {
-		regl.Langue = langueWindows()
+		regl.Langue = langueWindows("fr", "es", "pt", "en", "tr", "ru", "zh")
 	}
 	if regl.LangueMod == "" {
-		regl.LangueMod = regl.Langue
+		regl.LangueMod = langueWindows("fr", "es", "pt", "en", "tr", "ru", "zh")
 	}
 }
 func garderReglages() {

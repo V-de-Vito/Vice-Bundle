@@ -69,10 +69,10 @@ func disques() []string {
 	}
 	return r
 }
-func langueWindows() string {
+func langueWindows(connues ...string) string {
 	l, _ := windows.GetUserPreferredUILanguages(windows.MUI_LANGUAGE_NAME)
 	for _, x := range l {
-		for _, g := range []string{"fr", "es", "pt", "en"} {
+		for _, g := range connues {
 			if strings.HasPrefix(strings.ToLower(x), g) {
 				return g
 			}

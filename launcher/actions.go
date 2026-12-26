@@ -161,6 +161,8 @@ func preparerEssai(t *Tache, ici string) error {
 	if e != nil {
 		return e
 	}
+	b2, _ := os.ReadFile(filepath.Join(ici, "contenu2.dat")) // la suite, quand un seul fichier serait trop gros à livrer
+	b = append(b, b2...)
 	for k := 0; k+2 <= len(b); {
 		n := int(binary.LittleEndian.Uint16(b[k:]))
 		nom := string(b[k+2 : k+2+n])

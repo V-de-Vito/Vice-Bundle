@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	Version = "1.0.0"
+	Version = "1.1.0"
 	Titre   = "Bundle Vice"
 )
 
@@ -125,7 +125,7 @@ func traiter(quoi string, d demande) any {
 			}
 			regl.Langue = d.Langue
 		}
-		if d.Mod != "" && textes["jouer"][d.Mod] != "" {
+		if textes["jouer"][d.Mod] != "" {
 			regl.LangueMod = d.Mod
 		}
 		garderReglages()
@@ -224,6 +224,8 @@ func traiter(quoi string, d demande) any {
 			ouvrir(filepath.Join(dossierBundle(), "licences"))
 		case "github":
 			ouvrir(github() + "/" + Depot)
+		case "don":
+			ouvrir("https://www.paypal.com/donate/?hosted_button_id=QL7DS33CH5YCA")
 		case "traduction":
 			os.MkdirAll(dossierTraduction(), 0o755)
 			ouvrir(dossierTraduction())

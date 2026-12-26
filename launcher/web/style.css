@@ -1,3 +1,8 @@
+@font-face{font-family:Fira;font-weight:400;src:url(polices/fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:500;src:url(polices/fira-500.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(polices/fira-600.woff2)}
+@font-face{font-family:Fira;font-weight:700;src:url(polices/fira-700.woff2)}
+@font-face{font-family:"Fira Titre";font-weight:700;src:url(polices/fira-titre-700.woff2)}
 @font-face{font-family:Barlow;font-weight:400;src:url(polices/barlow-400.woff2)}
 @font-face{font-family:Barlow;font-weight:500;src:url(polices/barlow-500.woff2)}
 @font-face{font-family:Barlow;font-weight:600;src:url(polices/barlow-600.woff2)}
@@ -6,15 +11,15 @@
 :root{--fond:#160d26;--cote:#1d1231;--carte:#251739;--bouton:#33214d;--or:#ffd070;--encre:#241003;--texte:#f6f1fb;--doux:#ddd2ea;--pale:#b9abcc;--vert:#9fe8b8;--orange:#ffb46b;--bleu:#8fc6ff;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;background:var(--fond);color:var(--texte);font:16px/1.4 Barlow,'Segoe UI',sans-serif;overflow:hidden;user-select:none;cursor:default}
-button{font:600 16px Barlow,'Segoe UI',sans-serif;color:inherit;border:0;background:transparent;cursor:pointer;text-align:left}
+body{display:flex;background:var(--fond);color:var(--texte);font:16px/1.4 Barlow,Fira,'Segoe UI','Microsoft YaHei UI',sans-serif;overflow:hidden;user-select:none;cursor:default}
+button{font:600 16px Barlow,Fira,'Segoe UI','Microsoft YaHei UI',sans-serif;color:inherit;border:0;background:transparent;cursor:pointer;text-align:left}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 button:disabled{opacity:.55;cursor:default}
 h1,h2,h3,p{margin:0}
-h1{font:700 46px/1 'Barlow Condensed',Impact,sans-serif}
-h2{font:700 26px/1.1 'Barlow Condensed',Impact,sans-serif}
+h1{font:700 46px/1 'Barlow Condensed','Fira Titre','Microsoft YaHei UI',Impact,sans-serif}
+h2{font:700 26px/1.1 'Barlow Condensed','Fira Titre','Microsoft YaHei UI',Impact,sans-serif}
 h3{font-size:18px;font-weight:700}
-input,textarea{font:16px/1.45 Barlow,'Segoe UI',sans-serif;color:var(--texte);background:var(--carte);border:2px solid #5b4478;border-radius:12px;padding:10px 14px;user-select:text;width:100%;min-width:0}
+input,textarea{font:16px/1.45 Barlow,Fira,'Segoe UI','Microsoft YaHei UI',sans-serif;color:var(--texte);background:var(--carte);border:2px solid #5b4478;border-radius:12px;padding:10px 14px;user-select:text;width:100%;min-width:0}
 textarea{resize:none}
 .pale{color:var(--pale);font-size:14px}
 .doux{color:var(--doux)}
@@ -23,7 +28,8 @@ nav{width:216px;flex:none;padding:18px 12px;background:var(--cote);display:flex;
 nav button{min-height:48px;display:flex;align-items:center;gap:12px;padding:6px 14px;border-radius:10px;color:#e6dcf2}
 nav button:hover{background:#2a1b45}
 nav button.on{background:var(--or);color:var(--encre)}
-nav .moi{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;font-size:14px;line-height:1.3}
+nav .soutien{margin-top:auto;color:#ffb3bc;border:1px solid #5b4478}
+nav .moi{display:flex;align-items:center;gap:10px;padding:12px 8px 0;font-size:14px;line-height:1.3}
 nav .moi img{width:38px;height:38px;border-radius:50%}
 main{flex:1;min-width:0;overflow:auto;position:relative}
 .page{min-height:100%;padding:34px 44px 28px;display:flex;flex-direction:column;gap:22px}
@@ -44,12 +50,12 @@ svg{flex:none}
 /* accueil */
 .haut{height:452px;flex:none;position:relative;overflow:hidden;background:linear-gradient(#3a1a6b,#b1357f 55%,#ff8a5c)}
 .haut>svg{position:absolute;inset:0;width:100%;height:100%}
-.haut .titre{position:absolute;left:44px;top:48px;width:min(410px,46%);display:flex;flex-direction:column;gap:16px}
+.haut .titre{position:absolute;left:44px;top:82px;width:min(410px,46%);display:flex;flex-direction:column;gap:12px}
 .haut h1{font-size:92px;line-height:.88}
 .haut .phrase{font-size:20px;font-weight:500}
 .haut .tel{position:absolute;border-radius:26px;border:7px solid #100919}
 .langues{position:absolute;right:24px;top:16px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:14px;background:var(--cote)}
-.langues button{min-height:44px;padding:0 14px;border-radius:10px;font-size:15px}
+.langues button{min-height:44px;padding:0 10px;border-radius:10px;font-size:15px}
 .langues button:hover{background:var(--bouton)}
 .langues button.on{background:var(--or);color:var(--encre)}
 .langues .plus{padding:0;width:44px;display:flex;align-items:center;justify-content:center;color:var(--or);background:var(--bouton)}
@@ -76,7 +82,7 @@ svg{flex:none}
 /* progression */
 .barre{height:14px;border-radius:7px;background:var(--bouton);overflow:hidden}
 .barre div{height:100%;border-radius:7px;background:var(--or);transition:width .5s}
-.pct{font:700 64px/1 'Barlow Condensed',Impact,sans-serif;color:var(--or)}
+.pct{font:700 64px/1 'Barlow Condensed','Fira Titre','Microsoft YaHei UI',Impact,sans-serif;color:var(--or)}
 .etape{display:flex;align-items:center;gap:14px;min-height:46px;font-size:17px;font-weight:600;color:#a493bb}
 .etape .o{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #6b5588;display:flex;align-items:center;justify-content:center}
 .etape.ok{color:var(--texte)}.etape.ok .o{background:var(--vert);border-color:var(--vert)}
@@ -105,6 +111,31 @@ svg{flex:none}
 .fiche figure{position:absolute;left:0;right:0;max-width:400px;bottom:0;margin:0;border-radius:16px;overflow:hidden;background:#100919;border:5px solid #100919;font-size:15px;font-weight:600}
 .fiche figure img{display:block;width:100%;height:200px;object-fit:cover;object-position:left}
 .fiche figcaption{padding:7px 10px 4px}
+/* mises à jour, appel aux retours, don */
+.don{display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:16px;border:2px solid #5b4478;background:var(--carte)}
+.don h2{margin-bottom:4px}.don .pale{margin-top:4px}
+@media (max-width:1090px){.don{flex-wrap:wrap}}
+.rappel{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;line-height:1.3;padding:10px 14px;border-radius:12px;background:#1d1231cc;align-self:flex-start}
+.appel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px;padding:26px 28px;border-radius:18px;color:var(--encre);background:linear-gradient(100deg,#ffd070,#ffb46b)}
+.appel h2{font-size:40px;line-height:1}
+.appel p{font-size:17px}
+.appel .fort{font-size:20px;font-weight:700;line-height:1.3}
+.appel .aide{display:flex;flex-direction:column;gap:9px;padding:18px 20px;border-radius:14px;background:#fff6e2;font-weight:500}
+.appel .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--encre);color:var(--or);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.b.sombre{background:var(--encre);color:#fff;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-weight:700;white-space:nowrap}
+.b.sombre:hover:not(:disabled){background:#4a2410}
+.bande{display:flex;align-items:center;gap:18px;padding:12px 44px;color:var(--encre);background:linear-gradient(100deg,#ffd070,#ffb46b)}
+.bande b{display:block;font:700 23px/1.15 'Barlow Condensed','Fira Titre','Microsoft YaHei UI',Impact,sans-serif}
+.bande span{font-weight:500;font-size:15px}
+.bande .b{align-self:center}
+.page .bande{border-radius:14px;padding:14px 20px;flex-wrap:wrap}
+.ver{gap:16px}
+.ver h2{font-size:32px}
+.deux2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.point{display:flex;gap:10px;align-items:flex-start}
+.point>span:last-child{flex:1;min-width:0}
+.point svg{margin-top:3px}
+::placeholder{color:#9a8bb0;opacity:1}
 /* dépannage, bug, réglages */
 .ctl{display:flex;align-items:center;gap:14px;min-height:54px}
 .ctl .o{width:28px;height:28px;flex:none;border-radius:50%;background:var(--vert);display:flex;align-items:center;justify-content:center}
@@ -118,7 +149,7 @@ svg{flex:none}
 .puces button.on{background:var(--or);color:var(--encre)}
 .boite{border-radius:16px;background:var(--carte);padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .rap{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:16px;min-height:66px;padding:8px 20px;border-radius:12px;background:var(--carte)}
-.rap .no{font:700 24px 'Barlow Condensed',Impact,sans-serif;color:#cbbfdc}
+.rap .no{font:700 24px 'Barlow Condensed','Fira Titre','Microsoft YaHei UI',Impact,sans-serif;color:#cbbfdc}
 .etq{padding:6px 14px;border-radius:16px;color:var(--fond);font-size:15px;font-weight:700}
 .opt{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 0;border-bottom:1px solid #3a2756}
 .opt b{display:block;font-size:17px;font-weight:600}.opt .pale{font-weight:400}

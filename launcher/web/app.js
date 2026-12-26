@@ -1,7 +1,7 @@
 'use strict';
 // L'interface du launcher. Tout ce qui touche au PC passe par le moteur (/api/...).
 let T = {}, E = null, ecran = 'accueil', S = { appli: 0, q: 0, sujet: 1, quoi: '', avant: '', controles: null, trad: '', bilan: null, sur: '', apercu: '', envoi: null, occupe: false };
-const LG = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' };
+const LG = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', ru: 'Русский', zh: '简体中文', tr: 'Türkçe' };
 const t = (k, ...a) => { const x = T[k] && (T[k][E ? E.reglages.langue : 'fr'] || T[k].en) || k; return x.replace(/\{(\d)\}/g, (_, n) => a[n - 1] ?? ''); };
 const api = async (q, d) => { const r = await fetch('api/' + q, { method: 'POST', headers: { 'X-Launcher': '1' }, body: JSON.stringify(d || {}) }); return r.json(); };
 const h = (n, p, ...c) => {
@@ -24,16 +24,37 @@ const faire = async (q, d) => { const r = await api(q, d); if (r && r.erreur != 
 const NEUF = (a, b) => { const x = (a || '0').split('.').map(Number), y = (b || '0').split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 
 const APPLIS = [['empire', 'Vice Empire', '#ff8a99', '#4b1526', 'j_labo'], ['imo', 'Vice Imo', '#7fe0b4', '#0e3d31'], ['auto', 'Vice Auto', '#ffb46b', '#4a2408'], ['garage', 'Vice Garage', '#8fc6ff', '#10304f'], ['casino', 'Casino', '#d0b0ff', '#33175c', 'j_combat'], ['jobs', 'Vice Jobs', '#ffd866', '#4a3706', 'j_taxi'], ['bourse', 'apBourse', '#6fe3a0', '#0c3a24']];
+// Le journal des versions : [titre, clés]. Une nouvelle version s'ajoute en haut.
+const VERSIONS = [
+  { v: '2.0.1', nouveau: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], corrige: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11'], connu: ['x1', 'x2', 'x3', 'x4', 'x5'] },
+  { v: '2.0.0', nouveau: ['v1', 'v2', 'v3', 'v4', 'v5'] }];
 const CREDITS = [
+  ['gTrad', [['Русский', 'yukisleep', '', 'k26'], ['简体中文', 'GANK2022', '', 'k27'], ['Türkçe', 'Saempty', '', 'k28']]],
   ['gMoteur', [['VISE', 'letilav0', 'MIT', 'k1'], ['Kerosene', 'ACDevkit', 'MIT', 'k2'], ['ViceHook', 'Ethan Aldrich', 'MIT', 'k3'], ['Luau', 'Roblox, Lua.org', 'MIT', 'k4']]],
   ['gApplis', [['Vice Drugs', 'Sylvester, Vito98', 'CC BY-NC 4.0', 'k5'], ['Vice Imo', 'Yasuyoshi, Vito98', 'MIT', 'k6'], ['Vice Living', 'pictoe', '', 'k7'], ['AUTOVice', 'GusM', '', 'k8'], ["Vente d'armes 2.35", 'THUOT', 'CC BY-NC 4.0', 'k9'], ['Bank Heist Mod 1.0.4', 'SIEMIPIER', 'MIT', 'k10'], ['phone-kit', 'dazacode', 'MIT, Apache 2.0', 'k11'], ['vise-trailer', 'bagelshootingvertigo', '', 'k11'], ['Palmshift', 'Piixell', '', 'k11'], ['Pump & Dump', '', '', 'k12']]],
   ['gJeux', [['VC Network', 'ADR821', 'GPL 3.0', 'k13'], ['PandaMart', 'Leering', 'MIT', 'k13'], ['Tee Time 0.7.5', 'Vadim Pavliukevich', '', 'k14'], ['Fight Club VI', 'eyedeuh', '', 'k15']]],
   ['gDonnees', [['GTA VI Landmarks Data', 'gtadb.org', 'CC BY 4.0', 'k16'], ['Open All Interiors', 'AvixWinner', '', 'k17'], ['rage.tools', 'rage.tools', '', 'k17'], ['GTA VI Data Dumps', 'DurtyFree', '', 'k18'], ['Open GTA 6 Map', 'fbritoferreira', 'CC BY 4.0', 'k19']]],
-  ['gVisuel', [['Lucide', 'Lucide', 'ISC', 'k20'], ['Phosphor', 'Phosphor', 'MIT', 'k21'], ['Barlow', 'Jeremy Tribby', 'OFL 1.1', 'k22'], ['Manrope', 'The Manrope Project Authors', 'OFL 1.1', 'k22'], ['Inter', 'Rasmus Andersson', 'OFL 1.1', 'k22'], ['Eadweard Muybridge', '', '@domaine', 'k23'], ['MakeHuman, MPFB', 'Carnegie Mellon University', 'CC0', 'k24'], ['go-webview2', 'jchv', 'MIT', 'k25']]]];
-const NAV = [['accueil', 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'], ['installer', 'M12 3v12M7 10l5 5 5-5M4 21h16'], ['decouvrir', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['traduire', 'M4 5h9M8.5 3v2M11 5c-1 4-3.5 6.5-7 8M6 8c1 2 3 4 5 5M12 21l4.5-10L21 21M13.500 18h6'], ['depannage', 'M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5l-9 9-3-3z'], ['bug', 'M4 4h16v12H9l-5 5zM12 7v4M12 13v.01'], ['credits', 'M12 21C5 15 3 12 3 8.5A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z'], ['reglages', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+  ['gVisuel', [['Lucide', 'Lucide', 'ISC', 'k20'], ['Phosphor', 'Phosphor', 'MIT', 'k21'], ['Barlow', 'Jeremy Tribby', 'OFL 1.1', 'k22'], ['Manrope', 'The Manrope Project Authors', 'OFL 1.1', 'k22'], ['Inter', 'Rasmus Andersson', 'OFL 1.1', 'k22'], ['Fira Sans', 'Carrois Corporate, Mozilla', 'OFL 1.1', 'k29'], ['Noto Sans SC', 'Adobe, Google', 'OFL 1.1', 'k30'], ['Eadweard Muybridge', '', '@domaine', 'k23'], ['MakeHuman, MPFB', 'Carnegie Mellon University', 'CC0', 'k24'], ['go-webview2', 'jchv', 'MIT', 'k25']]]];
+const NAV = [['accueil', 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'], ['installer', 'M12 3v12M7 10l5 5 5-5M4 21h16'], ['nouveautes', 'M12 2l2.600 6.800L21.500 9l-5.500 4.400L18 20.500l-6-4-6 4 2-7.100L2.500 9l6.900-.2z'], ['decouvrir', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['traduire', 'M4 5h9M8.5 3v2M11 5c-1 4-3.5 6.5-7 8M6 8c1 2 3 4 5 5M12 21l4.5-10L21 21M13.500 18h6'], ['depannage', 'M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5l-9 9-3-3z'], ['bug', 'M4 4h16v12H9l-5 5zM12 7v4M12 13v.01'], ['credits', 'M12 21C5 15 3 12 3 8.5A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z'], ['reglages', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
 const PERE = { progression: 'installer', termine: 'installer', envoye: 'bug' };
 
+// L'appel aux retours : en grand (page Mises à jour) ou en une bande (accueil, fin d'installation).
+const BULLE = 'M4 4h16v12H9l-5 5zM12 7v4M12 13v.01';
+const versBug = () => aller('bug');
+const appel = () => h('div', { c: 'appel' }, h('div', { c: 'col', style: 'gap:12px' }, h('h2', {}, t('retTitre')), h('p', {}, t('retTexte')), h('p', { c: 'fort' }, t('retFort')), h('button', { c: 'b gros sombre', clic: versBug }, ic(BULLE, 22, 2.4), t('bug'))),
+  h('div', { c: 'aide' }, h('h3', {}, t('retAide')), [1, 2, 3, 4].map((i) => h('div', { c: 'ligne', style: 'align-items:flex-start' }, h('span', { c: 'n' }, i), t('ret' + i))), h('p', { style: 'font-size:15px' }, t('retJoint'))));
+const bande = (court) => h('div', { c: 'bande' }, ic(BULLE, 30, 2.2), h('div', { style: 'flex:1;min-width:0' }, h('b', {}, t('retTitre')), h('span', {}, court ? t('retCourt') : t('retFort') + ' ' + t('retCourt'))), h('button', { c: 'b sombre', clic: versBug }, t('bug')));
+
+// Le don : volontaire, il ne débloque rien.
+const don = () => h('section', { c: 'don' }, ic('M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', 34, 2.2, '#ff8a99'), h('div', { style: 'flex:1;min-width:0' }, h('h2', {}, t('donTitre')), h('p', { c: 'doux' }, t('donTexte')), h('p', { c: 'pale' }, t('donMerci'))), h('button', { c: 'b or', style: 'white-space:nowrap', clic: () => faire('ouvrir', { cle: 'don' }) }, t('donBouton')));
+
 const P = {};
+P.nouveautes = () => {
+  const liste = (titre, l, d, coul) => l && h('div', { c: 'col', style: 'gap:9px' }, h('h3', { style: 'color:' + coul }, t(titre)), l.map((k) => h('div', { c: 'point' }, h('span', { style: 'color:' + coul }, ic(d, 18, 2.8)), h('span', {}, t(k)))));
+  return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('nouveautes')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px' }, t('majIntro')), h('p', { c: 'rappel', style: 'margin-top:12px' }, ic('M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20h4', 20, 2.2, '#ffd070'), h('span', {}, t('rappel')))), appel(),
+    VERSIONS.map((x) => h('section', { c: 'boite ver' }, h('div', { c: 'ligne' }, h('h2', {}, t('majAvant', x.v)), E.bundle === x.v && h('span', { c: 'etq', style: 'background:var(--or)' }, t('dejaInstalleIci'))),
+      x.corrige ? h('div', { c: 'deux2' }, h('div', { c: 'col', style: 'gap:20px' }, liste('majNouveau', x.nouveau, 'M12 5v14M5 12h14', 'var(--or)'), liste('majConnu', x.connu, NON, 'var(--orange)')), liste('majCorrige', x.corrige, OK, 'var(--vert)')) : liste('majNouveau', x.nouveau, 'M12 5v14M5 12h14', 'var(--or)'))), don());
+};
 P.accueil = () => {
   const j = jeu(), neuf = j && j.installe && j.version && (NEUF(E.enligne, j.version) || NEUF(E.bundle, j.version));
   const v = NEUF(E.enligne, E.bundle) ? E.enligne : E.bundle;
@@ -46,10 +67,10 @@ P.accueil = () => {
       h('div', { c: 'titre' }, h('h1', {}, 'Bundle Vice'), h('p', { c: 'phrase' }, t('phrase')), h('div', { c: 'ligne', style: 'font-weight:600' }, ic(etat[0], 22, 2.6, etat[3]), h('span', {}, t(etat[1], etat[2]))),
         h('div', { c: 'ligne', style: 'padding-top:6px;flex-wrap:wrap' },
           j && j.installe && !neuf ? h('button', { c: 'b or gros', clic: jouer }, t('jouer')) : h('button', { c: 'b or gros', clic: neuf ? installer : () => aller('installer') }, t(neuf ? 'mettreAJour' : 'installer')),
-          j && j.installe && (neuf ? h('button', { c: 'b', style: 'background:var(--cote);min-height:54px', clic: jouer }, t('jouer')) : h('button', { c: 'b', style: 'background:var(--cote);min-height:54px', clic: () => aller('installer') }, t('installerReparer'))))),
+          j && j.installe && (neuf ? h('button', { c: 'b', style: 'background:var(--cote);min-height:54px', clic: jouer }, t('jouer')) : h('button', { c: 'b', style: 'background:var(--cote);min-height:54px', clic: () => aller('installer') }, t('installerReparer')))), h('p', { c: 'rappel' }, ic('M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20h4', 20, 2.2, '#ffd070'), h('span', {}, t('rappel')))),
       h('div', { c: 'langues', role: 'group', 'aria-label': t('langueLauncher') }, ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3.600 6 3.600 9S15 18 12 21c-3-3-3.600-6-3.600-9S9 6 12 3z', 20, 2, '#ffd070'),
         Object.keys(LG).map((g) => h('button', { c: g === E.reglages.langue ? 'on' : '', 'aria-pressed': String(g === E.reglages.langue), clic: () => faire('langue', { langue: g }) }, LG[g])), h('button', { c: 'plus', title: t('ajouterLangue'), 'aria-label': t('ajouterLangue'), clic: () => aller('traduire') }, ic('M12 5v14M5 12h14', 18, 3)))),
-    h('div', { c: 'accueil2' }, h('div', { c: 'col', style: 'gap:6px' }, h('h2', { style: 'margin-bottom:4px' }, t('nouveau')), ['n1', 'n2', 'n3', 'n4'].map((k) => h('span', { c: 'doux' }, t(k))), h('button', { c: 'lien', clic: () => aller('decouvrir') }, t('voirApplis'))),
+    bande(), h('div', { c: 'accueil2' }, h('div', { c: 'col', style: 'gap:6px' }, h('h2', { style: 'margin-bottom:4px' }, t('nouveau')), ['n1', 'n2', 'n3', 'n4'].map((k) => h('span', { c: 'doux' }, t(k))), h('button', { c: 'lien', clic: () => aller('nouveautes') }, t('voirMaj'))),
       h('div', { c: 'col' }, h('h2', {}, t('septApplis')), h('div', { c: 'applis' }, APPLIS.map((a, i) => h('button', { clic: () => { S.appli = i; aller('decouvrir'); } }, h('img', { src: `img/ic_${a[0]}.png`, alt: '' }), t(a[1])))))));
 };
 P.installer = () => {
@@ -75,7 +96,7 @@ P.termine = () => {
   const j = jeu() || {}, parti = E.tache && E.tache.quoi === 'retirer';
   const tete = (a, b) => h('div', { c: 'ligne', style: 'gap:18px' }, h('span', { c: 'rondok' }, ic(OK, 34, 3, '#0d2415')), h('div', {}, h('h1', {}, a), h('p', { c: 'doux', style: 'margin-top:4px;font-size:17px' }, b)));
   if (parti) return h('div', { c: 'page' }, tete(t('retire'), t('retireTexte')), h('div', { c: 'ligne' }, h('button', { c: 'b or', clic: () => aller('accueil') }, t('retourAccueil'))));
-  return h('div', { c: 'page' }, h('div', { c: 'deux', style: 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' }, h('div', { c: 'col', style: 'gap:20px' }, tete(t('pret'), t('pretTexte', j.version || E.bundle, j.nom)), h('h2', {}, t('premieres')), [1, 2, 3, 4].map((i) => h('div', { c: 'pas' }, h('span', { c: 'num' }, i), h('div', {}, h('h3', {}, t('d' + i)), h('p', { c: 'doux' }, t('d' + i + 't'))))), h('div', { c: 'ligne bas' }, h('button', { c: 'b or gros', clic: jouer }, t('jouer')), h('button', { c: 'b', style: 'min-height:56px', clic: () => aller('decouvrir') }, t('decouvrirMod')))), h('div', { c: 'photo-c' }, h('img', { c: 'photo', src: 'img/j_tel2.jpg', alt: '' }))));
+  return h('div', { c: 'page' }, h('div', { c: 'deux', style: 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' }, h('div', { c: 'col', style: 'gap:20px' }, tete(t('pret'), t('pretTexte', j.version || E.bundle, j.nom)), h('h2', {}, t('premieres')), [1, 2, 3, 4].map((i) => h('div', { c: 'pas' }, h('span', { c: 'num' }, i), h('div', {}, h('h3', {}, t('d' + i)), h('p', { c: 'doux' }, t('d' + i + 't'))))), bande(true), h('div', { c: 'ligne bas' }, h('button', { c: 'b or gros', clic: jouer }, t('jouer')), h('button', { c: 'b', style: 'min-height:56px', clic: () => aller('decouvrir') }, t('decouvrirMod')))), h('div', { c: 'photo-c' }, h('img', { c: 'photo', src: 'img/j_tel2.jpg', alt: '' }))));
 };
 P.decouvrir = () => {
   const a = APPLIS[S.appli], f = t('a_' + a[0]).split('|');
@@ -103,9 +124,9 @@ P.depannage = () => {
 };
 const SUJETS = () => [t('sInstall'), 'Vice Empire', 'Vice Imo', 'Vice Auto', 'Vice Garage', 'Casino', 'Vice Jobs', t('apBourse'), t('sAutre')];
 P.bug = () => {
-  const j = jeu() || {}, quoi = h('textarea', { id: 'quoi', rows: 4, maxlength: 4000 }), avant = h('input', { id: 'avant', maxlength: 500 }); quoi.value = S.quoi; avant.value = S.avant;
+  const j = jeu() || {}, quoi = h('textarea', { id: 'quoi', rows: 4, maxlength: 4000, placeholder: t('exQuoi') }), avant = h('input', { id: 'avant', maxlength: 500, placeholder: t('exAvant') }); quoi.value = S.quoi; avant.value = S.avant;
   quoi.addEventListener('input', () => { S.quoi = quoi.value; }); avant.addEventListener('input', () => { S.avant = avant.value; });
-  return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('bug')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px' }, t('bugIntro'))),
+  return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('bug')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px' }, t('bugIntro')), h('p', { style: 'margin-top:6px;font-weight:600;color:var(--or)' }, t('retFort') + ' ' + t('retCourt'))),
     h('div', { c: 'deux' }, h('div', { c: 'col', style: 'gap:10px' }, h('h3', {}, t('bugOu')), h('div', { c: 'puces' }, SUJETS().map((n, i) => h('button', { c: i === S.sujet ? 'on' : '', 'aria-pressed': String(i === S.sujet), clic: () => { S.sujet = i; dessiner(); } }, n))), h('label', { for: 'quoi', style: 'font-size:18px;font-weight:700;margin-top:6px' }, t('bugQuoi')), quoi, h('label', { for: 'avant', style: 'font-size:18px;font-weight:700' }, t('bugAvant')), avant),
       h('div', { c: 'boite' }, h('h3', {}, t('joint')), [['Bundle', j.version || E.bundle], ['Launcher', j.nom], ['VISE', j.vise], [t('jJournal'), t('jDerniere')], [t('jMods'), t('jNoms')]].map((x) => h('div', { c: 'ligne entre' }, h('span', { style: 'color:#cbbfdc' }, x[0]), h('b', { style: 'font-weight:600' }, x[1] || '-'))), h('p', { c: 'doux', style: 'font-size:15px' }, t('vieprivee')), h('button', { c: 'lien', clic: async () => { S.apercu = S.apercu ? '' : (await api('apercu', { bug: leBug() })).texte; dessiner(); } }, t(S.apercu ? 'cacher' : 'voir')), S.apercu && h('div', { c: 'journal', style: 'font-size:12px;white-space:pre-wrap;height:230px' }, S.apercu.slice(0, 200000)))),
     h('div', { c: 'ligne entre', style: 'gap:24px' }, h('span', { c: 'doux', style: 'font-size:15px' }, t(E.relais ? 'public' : 'publicPage')), h('button', { c: 'b or gros', style: 'white-space:nowrap', disabled: S.occupe || !jeu(), clic: envoyer }, t(S.occupe ? 'envoiEnCours' : 'envoyer'))),
@@ -130,7 +151,7 @@ P.reglages = () => {
     h('div', { c: 'ligne bas', style: 'gap:18px;padding-top:20px' }, sur('retirer', 'oRetirer', () => lancer('retirer'), 'b rouge'), h('span', { c: 'doux', style: 'font-size:15px' }, t('oReste')))));
 };
 P.credits = () => h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('credits')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px;max-width:760px' }, t('creditsT'))),
-  h('div', { c: 'devs' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('h2', {}, 'Vito98 & Claude (Anthropic)'), h('p', { c: 'doux' }, t('devs')))),
+  h('div', { c: 'devs' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('h2', {}, 'Vito98 & Claude (Anthropic)'), h('p', { c: 'doux' }, t('devs')))), don(),
   CREDITS.map((g) => h('section', { c: 'col', style: 'gap:10px' }, h('h2', {}, t(g[0])), h('div', { c: 'gens' }, g[1].map((x) => h('div', {}, h('b', {}, x[0]), x[1] && x[1] !== x[0] && h('div', { style: 'color:var(--or);font-weight:600' }, x[1]), h('p', { c: 'doux', style: 'font-size:15px' }, t(x[3])), x[2] && h('div', { c: 'pale' }, x[2][0] === '@' ? t(x[2].slice(1)) : x[2])))))),
   h('div', { c: 'ligne', style: 'flex-wrap:wrap' }, h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'licences' }) }, t('licences')), h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'github' }) }, t('siteMod'))), h('p', { c: 'pale' }, t('rockstar')));
 
@@ -158,7 +179,7 @@ async function envoyer() { if (!S.quoi.trim()) return mot('bugVide'); S.occupe =
 function dessiner() {
   document.documentElement.lang = E.reglages.langue;
   const nav = document.getElementById('nav'), page = document.getElementById('page'), foc = document.activeElement && document.activeElement.id, haut = page.scrollTop, qui = PERE[ecran] || ecran;
-  nav.replaceChildren(...NAV.map((n) => h('button', { c: n[0] === qui ? 'on' : '', 'aria-current': n[0] === qui ? 'page' : null, clic: () => aller(n[0] === 'installer' && E.tache && !E.tache.finie ? 'progression' : n[0]) }, ic(n[1]), t(n[0]))), h('div', { c: 'moi' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('div', { style: 'font-weight:600' }, 'Vito98'), h('div', { style: 'color:var(--pale)' }, E.bundle ? t('version') + ' ' + E.bundle : 'Launcher ' + E.launcher))));
+  nav.replaceChildren(...NAV.map((n) => h('button', { c: n[0] === qui ? 'on' : '', 'aria-current': n[0] === qui ? 'page' : null, clic: () => aller(n[0] === 'installer' && E.tache && !E.tache.finie ? 'progression' : n[0]) }, ic(n[1]), t(n[0]))), h('button', { c: 'soutien', clic: () => { aller('credits'); } }, ic('M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', 20, 2.2), t('donTitre')), h('div', { c: 'moi' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('div', { style: 'font-weight:600' }, 'Vito98'), h('div', { style: 'color:var(--pale)' }, E.bundle ? t('version') + ' ' + E.bundle : 'Launcher ' + E.launcher))));
   page.replaceChildren(P[ecran]());
   page.scrollTop = haut;
   if (foc) { const e = document.getElementById(foc); if (e) e.focus(); }
