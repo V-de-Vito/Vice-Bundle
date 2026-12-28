@@ -23,15 +23,16 @@ const aller = (e) => { ecran = e; S.sur = ''; document.getElementById('page').sc
 const faire = async (q, d) => { const r = await api(q, d); if (r && r.erreur != null && !r.reglages) { if (r.erreur) mot(r.erreur); return null; } if (r && r.reglages) { E = r; dessiner(); } return r; };
 const NEUF = (a, b) => { const x = (a || '0').split('.').map(Number), y = (b || '0').split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 
-const APPLIS = [['empire', 'Vice Empire', '#ff8a99', '#4b1526', 'j_labo'], ['imo', 'Vice Imo', '#7fe0b4', '#0e3d31'], ['auto', 'Vice Auto', '#ffb46b', '#4a2408'], ['garage', 'Vice Garage', '#8fc6ff', '#10304f'], ['casino', 'Casino', '#d0b0ff', '#33175c', 'j_combat'], ['jobs', 'Vice Jobs', '#ffd866', '#4a3706', 'j_taxi'], ['bourse', 'apBourse', '#6fe3a0', '#0c3a24']];
+const APPLIS = [['empire', 'Vice Empire', '#ff8a99', '#4b1526', 'j_labo'], ['imo', 'Vice Imo', '#7fe0b4', '#0e3d31'], ['auto', 'Vice Auto', '#ffb46b', '#4a2408'], ['garage', 'Vice Garage', '#8fc6ff', '#10304f'], ['casino', 'Casino', '#d0b0ff', '#33175c', 'j_combat'], ['jobs', 'Vice Jobs', '#ffd866', '#4a3706', 'j_taxi'], ['bourse', 'apBourse', '#6fe3a0', '#0c3a24'], ['crypto', 'Vice Crypto', '#ffda00', '#3b2f00']];
 // Le journal des versions : [titre, clés]. Une nouvelle version s'ajoute en haut.
 const VERSIONS = [
+  { v: '2.2.0', nouveau: ['da1', 'da2', 'da3', 'da4', 'da5', 'da6', 'da7', 'da8'], corrige: ['db1', 'db2', 'db3'], connu: ['dc1', 'dc2', 'x1', 'x2', 'x3', 'x4', 'x5'] },
   { v: '2.0.1', nouveau: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], corrige: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11'], connu: ['x1', 'x2', 'x3', 'x4', 'x5'] },
   { v: '2.0.0', nouveau: ['v1', 'v2', 'v3', 'v4', 'v5'] }];
 const CREDITS = [
   ['gTrad', [['Русский', 'yukisleep', '', 'k26'], ['简体中文', 'GANK2022', '', 'k27'], ['Türkçe', 'Saempty', '', 'k28']]],
   ['gMoteur', [['VISE', 'letilav0', 'MIT', 'k1'], ['Kerosene', 'ACDevkit', 'MIT', 'k2'], ['ViceHook', 'Ethan Aldrich', 'MIT', 'k3'], ['Luau', 'Roblox, Lua.org', 'MIT', 'k4']]],
-  ['gApplis', [['Vice Drugs', 'Sylvester, Vito98', 'CC BY-NC 4.0', 'k5'], ['Vice Imo', 'Yasuyoshi, Vito98', 'MIT', 'k6'], ['Vice Living', 'pictoe', '', 'k7'], ['AUTOVice', 'GusM', '', 'k8'], ["Vente d'armes 2.35", 'THUOT', 'CC BY-NC 4.0', 'k9'], ['Bank Heist Mod 1.0.4', 'SIEMIPIER', 'MIT', 'k10'], ['phone-kit', 'dazacode', 'MIT, Apache 2.0', 'k11'], ['vise-trailer', 'bagelshootingvertigo', '', 'k11'], ['Palmshift', 'Piixell', '', 'k11'], ['Pump & Dump', '', '', 'k12']]],
+  ['gApplis', [['Vice Drugs', 'Sylvester, Vito98', 'CC BY-NC 4.0', 'k5'], ['Vice Imo', 'Yasuyoshi, Vito98', 'MIT', 'k6'], ['Vice Crypto', 'Yasuyoshi', '', 'k31'], ['Vice Living', 'pictoe', '', 'k7'], ['AUTOVice', 'GusM', '', 'k8'], ["Vente d'armes 2.35", 'THUOT', 'CC BY-NC 4.0', 'k9'], ['Bank Heist Mod 1.0.4', 'SIEMIPIER', 'MIT', 'k10'], ['phone-kit', 'dazacode', 'MIT, Apache 2.0', 'k11'], ['vise-trailer', 'bagelshootingvertigo', '', 'k11'], ['Palmshift', 'Piixell', '', 'k11'], ['Pump & Dump', '', '', 'k12']]],
   ['gJeux', [['VC Network', 'ADR821', 'GPL 3.0', 'k13'], ['PandaMart', 'Leering', 'MIT', 'k13'], ['Tee Time 0.7.5', 'Vadim Pavliukevich', '', 'k14'], ['Fight Club VI', 'eyedeuh', '', 'k15']]],
   ['gDonnees', [['GTA VI Landmarks Data', 'gtadb.org', 'CC BY 4.0', 'k16'], ['Open All Interiors', 'AvixWinner', '', 'k17'], ['rage.tools', 'rage.tools', '', 'k17'], ['GTA VI Data Dumps', 'DurtyFree', '', 'k18'], ['Open GTA 6 Map', 'fbritoferreira', 'CC BY 4.0', 'k19']]],
   ['gVisuel', [['Lucide', 'Lucide', 'ISC', 'k20'], ['Phosphor', 'Phosphor', 'MIT', 'k21'], ['Barlow', 'Jeremy Tribby', 'OFL 1.1', 'k22'], ['Manrope', 'The Manrope Project Authors', 'OFL 1.1', 'k22'], ['Inter', 'Rasmus Andersson', 'OFL 1.1', 'k22'], ['Fira Sans', 'Carrois Corporate, Mozilla', 'OFL 1.1', 'k29'], ['Noto Sans SC', 'Adobe, Google', 'OFL 1.1', 'k30'], ['Eadweard Muybridge', '', '@domaine', 'k23'], ['MakeHuman, MPFB', 'Carnegie Mellon University', 'CC0', 'k24'], ['go-webview2', 'jchv', 'MIT', 'k25']]]];
@@ -76,13 +77,14 @@ P.accueil = () => {
 P.installer = () => {
   const j = jeu(), r = E.reglages, cases = [['Bundle Vice', 'pBundle', true], ['VISE', 'pVise', true], ['Kerosene', 'pKero', r.kerosene, 'kerosene'], [t('pPhotosNom'), 'pPhotos', r.photos, 'photos']];
   return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('installer')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px' }, t('instIntro'))),
+    h('div', { c: 'bande', id: 'avant' }, ic('M12 3L2 20h20zM12 10v4M12 17v.01', 32, 2.2), h('div', { style: 'flex:1;min-width:0' }, h('b', {}, t('avTitre')), h('span', {}, t('avTexte'))), h('button', { c: 'b sombre', clic: versBug }, t('bug'))),
     h('div', { c: 'deux', style: 'grid-template-columns:repeat(2,minmax(0,1fr))' },
       h('div', { c: 'col', style: 'gap:10px' }, h('h3', {}, t('ou')), !(E.jeux || []).length && h('p', { c: 'doux' }, t('aucunJeu')),
         (E.jeux || []).map((x) => h('button', { c: 'jeu' + (x === j ? ' on' : ''), 'aria-pressed': String(x === j), title: x.dossier, clic: () => faire('jeu', { jeu: x.dossier }) }, h('span', { c: 'rond' }), h('span', { c: 'c' }, h('span', { style: 'font-size:17px;font-weight:700' }, x.nom), h('span', { c: 'pale coupe', style: 'font-weight:400' }, x.court)), h('span', { style: 'font-size:14px;color:var(--vert)' }, x.pause ? t('enPause') : x.installe ? t('dejaInstalle') + (x.version ? ' ' + x.version : '') : t('trouve')))),
         h('div', { c: 'ligne', style: 'gap:28px;flex-wrap:wrap' }, h('button', { c: 'lien', clic: () => faire('dossier') }, t('autreDossier')), h('button', { c: 'lien', clic: () => faire('chercher') }, t('chercherEncore')))),
       h('div', { c: 'col', style: 'gap:8px' }, h('h3', {}, t('quoi')), cases.map((c) => h(c[3] ? 'button' : 'div', { c: 'case', role: c[3] ? 'checkbox' : null, 'aria-checked': c[3] ? String(!!c[2]) : null, clic: c[3] ? () => faire('option', { cle: c[3], oui: !c[2] }) : null }, h('span', { c: 'k' + (c[2] ? ' on' : '') }, c[2] && ic(OK, 16, 3.4, '#241003')), h('span', {}, h('b', {}, c[0]), h('span', { c: 'pale' }, t(c[1]))))),
         h('h3', { style: 'margin-top:8px' }, t('langueMod')), h('div', { c: 'quatre' }, Object.keys(LG).map((g) => h('button', { c: g === r.langueMod ? 'on' : '', 'aria-pressed': String(g === r.langueMod), clic: () => faire('langue', { mod: g }) }, LG[g]))))),
-    h('div', { c: 'ligne entre', style: 'gap:24px' }, h('span', { c: 'doux', style: 'font-size:15px' }, j ? t('instSur', j.nom) : ''), h('button', { c: 'b or gros', disabled: !j, clic: installer }, t(j && j.installe ? (j.version && NEUF(NEUF(E.enligne, E.bundle) ? E.enligne : E.bundle, j.version) ? 'mettreAJour' : 'reinstaller') : 'installer'))));
+    h('div', { c: 'ligne entre', style: 'gap:24px;position:sticky;bottom:0;z-index:2;background:var(--fond);padding:12px 0;margin-bottom:-12px' }, h('span', { c: 'doux', style: 'font-size:15px' }, j ? t('instSur', j.nom) : ''), h('button', { c: 'b or gros', disabled: !j, clic: installer }, t(j && j.installe ? (j.version && NEUF(NEUF(E.enligne, E.bundle) ? E.enligne : E.bundle, j.version) ? 'mettreAJour' : 'reinstaller') : 'installer'))));
 };
 P.progression = () => {
   const x = E.tache || { pct: 0, etape: 0, journal: [] }, rate = x.finie && x.code !== 0, as = [['as1', 'empire1'], ['as2', 'garage1'], ['as3', 'jobs1']][Math.min(2, Math.floor(x.pct / 34))];
@@ -122,7 +124,7 @@ P.depannage = () => {
     h('div', { c: 'ligne bas', style: 'flex-wrap:wrap' }, mal ? h('button', { c: 'b or', clic: installer }, t('reparer')) : h('button', { c: 'b or', disabled: !jeu(), clic: controler }, t('verifierEncore')), h('button', { c: 'b', clic: () => aller('bug') }, t('marchePas')))),
     h('div', { c: 'col', style: 'gap:8px' }, h('h2', { style: 'margin:6px 0 4px' }, t('faq')), [1, 2, 3, 4, 5].map((i) => h('div', { c: 'faq' }, h('button', { 'aria-expanded': String(S.q === i), clic: () => { S.q = S.q === i ? 0 : i; dessiner(); } }, h('span', {}, t('q' + i)), ic(S.q === i ? 'M5 12h14' : 'M12 5v14M5 12h14', 16, 3, '#ffd070')), S.q === i && h('p', {}, t('q' + i + 'r')))))));
 };
-const SUJETS = () => [t('sInstall'), 'Vice Empire', 'Vice Imo', 'Vice Auto', 'Vice Garage', 'Casino', 'Vice Jobs', t('apBourse'), t('sAutre')];
+const SUJETS = () => [t('sInstall'), 'Vice Empire', 'Vice Imo', 'Vice Auto', 'Vice Garage', 'Casino', 'Vice Jobs', t('apBourse'), 'Vice Crypto', t('sAutre')];
 P.bug = () => {
   const j = jeu() || {}, quoi = h('textarea', { id: 'quoi', rows: 4, maxlength: 4000, placeholder: t('exQuoi') }), avant = h('input', { id: 'avant', maxlength: 500, placeholder: t('exAvant') }); quoi.value = S.quoi; avant.value = S.avant;
   quoi.addEventListener('input', () => { S.quoi = quoi.value; }); avant.addEventListener('input', () => { S.avant = avant.value; });
@@ -151,7 +153,7 @@ P.reglages = () => {
     h('div', { c: 'ligne bas', style: 'gap:18px;padding-top:20px' }, sur('retirer', 'oRetirer', () => lancer('retirer'), 'b rouge'), h('span', { c: 'doux', style: 'font-size:15px' }, t('oReste')))));
 };
 P.credits = () => h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('credits')), h('p', { c: 'doux', style: 'margin-top:6px;font-size:17px;max-width:760px' }, t('creditsT'))),
-  h('div', { c: 'devs' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('h2', {}, 'Vito98 & Claude (Anthropic)'), h('p', { c: 'doux' }, t('devs')))), don(),
+  h('div', { c: 'devs' }, h('img', { src: 'img/avatar.jpg', alt: '' }), h('div', {}, h('h2', {}, 'Vito98, Yasuyoshi & Claude (Anthropic)'), h('p', { c: 'doux' }, t('devs')))), don(),
   CREDITS.map((g) => h('section', { c: 'col', style: 'gap:10px' }, h('h2', {}, t(g[0])), h('div', { c: 'gens' }, g[1].map((x) => h('div', {}, h('b', {}, x[0]), x[1] && x[1] !== x[0] && h('div', { style: 'color:var(--or);font-weight:600' }, x[1]), h('p', { c: 'doux', style: 'font-size:15px' }, t(x[3])), x[2] && h('div', { c: 'pale' }, x[2][0] === '@' ? t(x[2].slice(1)) : x[2])))))),
   h('div', { c: 'ligne', style: 'flex-wrap:wrap' }, h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'licences' }) }, t('licences')), h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'github' }) }, t('siteMod'))), h('p', { c: 'pale' }, t('rockstar')));
 

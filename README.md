@@ -5,7 +5,7 @@
 > ## 🐞 Found a bug? I need you.
 > **Without your reports, many bugs will never be found, so never fixed.**
 >
-> I am alone on this project, with the help of Claude, an AI. The mod cannot be perfect, and I know that a problem can show up with one game launcher and not with another: I cannot try everything. If something is seriously broken, I will do my best to release a fix fast.
+> There are two of us on this project, Yasuyoshi and me, with the help of Claude, an AI. The mod cannot be perfect, and I know that a problem can show up with one game launcher and not with another: I cannot try everything. If something is seriously broken, I will do my best to release a fix fast.
 >
 > **A good report says:**
 > 1. what you were doing just before
@@ -30,7 +30,7 @@ What you can check: only download it from the [releases of this page](../../rele
 > ## 🐞 Un bug ? J'ai besoin de vous.
 > **Sans vos retours, plein de bugs ne seront jamais trouvés, donc jamais corrigés.**
 >
-> Je suis seul sur ce projet, avec l'aide de Claude, une IA. Le mod ne peut pas être parfait, et je sais qu'un problème peut apparaître avec un lanceur du jeu et pas avec un autre : je ne peux pas tout essayer. Si quelque chose est vraiment cassé, je ferai de mon mieux pour sortir un correctif vite.
+> Nous sommes deux sur ce projet, Yasuyoshi et moi, avec l'aide de Claude, une IA. Le mod ne peut pas être parfait, et je sais qu'un problème peut apparaître avec un lanceur du jeu et pas avec un autre : je ne peux pas tout essayer. Si quelque chose est vraiment cassé, je ferai de mon mieux pour sortir un correctif vite.
 >
 > **Un bon retour dit :**
 > 1. ce que tu faisais juste avant
@@ -54,10 +54,10 @@ Ce que vous pouvez vérifier : téléchargez-le seulement depuis les [versions d
 
 ![Bundle Vice](images/01-cover.jpg)
 
-**Seven phone apps that turn GTA VI story mode into a criminal and business life sim.**
+**Eight phone apps that turn GTA VI story mode into a criminal and business life sim.**
 Run a drug empire, buy property, collect cars, drive a taxi, play the market, fight for money or lose it all at the casino, straight from the in-game phone.
 
-**Sept applis sur le téléphone du jeu, pour vivre une vraie vie de criminel et d'homme d'affaires dans le mode histoire de GTA VI.**
+**Huit applis sur le téléphone du jeu, pour vivre une vraie vie de criminel et d'homme d'affaires dans le mode histoire de GTA VI.**
 
 [🇬🇧 English](#-english) · [🇫🇷 Français](#-français) · [⬇️ Download / Télécharger](../../releases/latest)
 
@@ -77,17 +77,14 @@ Run a drug empire, buy property, collect cars, drive a taxi, play the market, fi
 | **Vice Garage** | Store, track, repair, paint, insure and get your vehicles delivered. |
 | **Casino & Activity** | Slots, blackjack, roulette, races, sports betting, real rounds of golf, and underground fights in three places. |
 | **Vice Jobs** | Taxi, delivery, car return and bus lines, with real stops, tips and levels. |
-| **Vice Stocks** | Shares, crypto, and your own coin to launch. |
+| **Vice Stocks** | Shares in the brands of the game, with charts over one day, 7 days, 1 month and 3 months. |
+| **Vice Crypto** (new) | Buy rigs, mine the VCT, and exchange it for game money. By Yasuyoshi. |
 
-All seven apps share the same money. The mod steps aside during story missions.
-
-![The seven apps](images/02-seven-apps.jpg)
-
-![New in 2.0.1](images/16-whats-new.jpg)
+All eight apps share the same money. The mod steps aside during story missions. A speedometer also shows up when you drive; you can turn it off in Vice Empire, Settings.
 
 ### What you need
 
-- GTA VI, build **1.0.2.1**, played offline with **VODKA**, **LARP** (Larp More Better), **Coroq** or **Tequila**. On Tequila, leave "Experimental: Native PC renderer" off.
+- GTA VI, build **1.0.2.1**, played offline with **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila** or **Darner**. On Tequila, leave "Experimental: Native PC renderer" off. With Larp More Better 0.9, use "Prepare to Play" and start the game once first.
 - Windows. VISE and Kerosene are included, you don't need to install them yourself.
 
 ### Install
@@ -98,8 +95,6 @@ All seven apps share the same money. The mod steps aside during story missions.
 4. Start the game and take out your phone. The apps come after the game's own, on pages 1 and 2: press Down to the last row, then once more.
 
 > The launcher is not signed, so Windows may show an "unknown publisher" warning. If you would rather not run it, `INSTALLER - INSTALL.bat` does the same install.
-
-![Install](images/14-install.jpg)
 
 ### Update
 
@@ -130,7 +125,7 @@ Bundle Vice Launcher, **Translate**: write the name of your language, fill in th
 Bundle Vice Launcher, **Troubleshoot** first, then **Report a bug**: it adds the technical details for you, without your Windows name. Without the launcher, run `BUG - RAPPORT - REPORT.bat` and attach `rapport-bug.txt` to a new [issue](../../issues).
 
 ### ❤️ Support the mod
-The mod is free and will stay free: a donation unlocks nothing. I develop it alone, with Claude. I only have the Pro plan, and the mod uses a huge part of it. **All donations will go into development, so into this subscription**, to move forward and fix things faster. You don't have to: a good bug report helps me just as much.
+The mod is free and will stay free: a donation unlocks nothing. I develop it with Yasuyoshi, and with Claude. I only have the Pro plan, and the mod uses a huge part of it. **All donations will go into development, so into this subscription**, to move forward and fix things faster. You don't have to: a good bug report helps me just as much.
 
 [**Donate with PayPal**](https://www.paypal.com/donate/?hosted_button_id=QL7DS33CH5YCA)
 
@@ -148,13 +143,14 @@ The mod is free and will stay free: a donation unlocks nothing. I develop it alo
 | **Vice Garage** | Ranger, retrouver, réparer, peindre, assurer et te faire livrer tes véhicules. |
 | **Casino & Activity** | Machine à sous, blackjack, roulette, courses, paris sportifs, de vraies parties de golf, et des combats clandestins dans trois lieux. |
 | **Vice Jobs** | Taxi, livraison, convoyage et lignes de bus, avec de vrais arrêts, des pourboires et des niveaux. |
-| **Vice Bourse** | Actions, cryptos, et ta propre monnaie à lancer. |
+| **Vice Bourse** | Des actions dans les marques du jeu, avec des graphiques sur un jour, 7 jours, 1 mois et 3 mois. |
+| **Vice Crypto** (nouveau) | Acheter des stations, miner le VCT et l'échanger contre de l'argent du jeu. Par Yasuyoshi. |
 
-Les sept applis partagent le même argent. Le mod s'efface pendant les missions de l'histoire.
+Les huit applis partagent le même argent. Le mod s'efface pendant les missions de l'histoire. Un compteur de vitesse s'affiche aussi quand tu conduis ; il se coupe dans Vice Empire, page Réglages.
 
 ### Ce qu'il te faut
 
-- GTA VI, version **1.0.2.1**, joué hors ligne avec **VODKA**, **LARP** (Larp More Better), **Coroq** ou **Tequila**. Sur Tequila, laisse « Experimental: Native PC renderer » désactivé.
+- GTA VI, version **1.0.2.1**, joué hors ligne avec **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila** ou **Darner**. Sur Tequila, laisse « Experimental: Native PC renderer » désactivé. Avec Larp More Better 0.9, fais « Prepare to Play » et lance le jeu une fois avant.
 - Windows. VISE et Kerosene sont inclus, tu n'as pas à les installer toi-même.
 
 ### Installation
@@ -195,7 +191,7 @@ Bundle Vice Launcher, **Traduire** : écris le nom de ta langue, remplis le fich
 Bundle Vice Launcher, **Dépannage** d'abord, puis **Signaler un bug** : il ajoute les informations techniques pour toi, sans ton nom Windows. Sans le launcher, lance `BUG - RAPPORT - REPORT.bat` et joins `rapport-bug.txt` à une nouvelle [issue](../../issues).
 
 ### ❤️ Soutenir le mod
-Le mod est gratuit et le restera : un don ne débloque rien. Je le développe seul, avec Claude. Je n'ai que l'abonnement Pro, et le mod en utilise énormément. **Tous les dons iront dans le développement, donc dans cet abonnement**, pour avancer et corriger plus vite. Rien ne t'y oblige : un bon retour de bug m'aide autant.
+Le mod est gratuit et le restera : un don ne débloque rien. Je le développe avec Yasuyoshi, et avec Claude. Je n'ai que l'abonnement Pro, et le mod en utilise énormément. **Tous les dons iront dans le développement, donc dans cet abonnement**, pour avancer et corriger plus vite. Rien ne t'y oblige : un bon retour de bug m'aide autant.
 
 [**Faire un don avec PayPal**](https://www.paypal.com/donate/?hosted_button_id=QL7DS33CH5YCA)
 
@@ -203,13 +199,13 @@ Le mod est gratuit et le restera : un don ne débloque rien. Je le développe se
 
 ## Credits / Crédits
 
-Developed by **Vito98** and **Claude** (Anthropic), the project's two main developers.
-Développé par **Vito98** et **Claude** (Anthropic), les deux principaux développeurs du projet.
+Developed by **Vito98**, **Yasuyoshi** (co-developer) and **Claude** (Anthropic).
+Développé par **Vito98**, **Yasuyoshi** (co-développeur) et **Claude** (Anthropic).
 
 A huge thank you to the authors of the mods that inspired this bundle, or whose features it reuses.
 Un grand merci aux auteurs des mods dont le bundle s'inspire, ou dont il réutilise des fonctionnalités :
 
-letilav0 (VISE) · ACDevkit (Kerosene) · Ethan Aldrich (ViceHook) · Sylvester (VICEHUSTLING) · Yasuyoshi (Vice Imo) · pictoe (Vice Living) · THUOT (Vente d'arme) · SIEMIPIER (Bank Heist Mod) · ADR821 (VC Network) · Leering (PandaMart) · AvixWinner (Open All Interiors) · GusM (AUTOVice) · Vadim Pavliukevich (Tee Time) · eyedeuh (Fight Club VI, with permission / avec son accord) · DurtyFree (GTA VI Data Dumps) · dazacode (phone-kit) · bagelshootingvertigo (vise-trailer) · Piixell (Palmshift) · gtadb.org · rage.tools · fbritoferreira (Open GTA 6 Map)
+letilav0 (VISE) · ACDevkit (Kerosene) · Ethan Aldrich (ViceHook) · Sylvester (VICEHUSTLING) · Yasuyoshi (Vice Imo, Vice Crypto, speedometer / compteur) · pictoe (Vice Living) · THUOT (Vente d'arme) · SIEMIPIER (Bank Heist Mod) · ADR821 (VC Network) · Leering (PandaMart) · AvixWinner (Open All Interiors) · GusM (AUTOVice) · Vadim Pavliukevich (Tee Time) · eyedeuh (Fight Club VI, with permission / avec son accord) · DurtyFree (GTA VI Data Dumps) · dazacode (phone-kit) · bagelshootingvertigo (vise-trailer) · Piixell (Palmshift) · gtadb.org · rage.tools · fbritoferreira (Open GTA 6 Map)
 
 **Translations / Traductions** : yukisleep (Русский) · GANK2022 (简体中文) · Saempty (Türkçe)
 

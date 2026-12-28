@@ -98,7 +98,7 @@ func jeuOuvert() bool {
 	defer windows.CloseHandle(s)
 	var p windows.ProcessEntry32
 	p.Size = uint32(unsafe.Sizeof(p))
-	nom := map[string]string{"VODKA": "vodka", "Tequila": "tequila", "Coroq": "coroq"}[nomJeu(regl.Jeu)]
+	nom := map[string]string{"VODKA": "vodka", "Tequila": "tequila", "Coroq": "coroq", "Darner": "darner"}[nomJeu(regl.Jeu)]
 	if nom == "" {
 		nom = "larp"
 	}

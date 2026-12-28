@@ -96,6 +96,38 @@ func faireRapport(jeu string, b Bug) string {
 		}
 		fichier("vise-coroq.log", 50)
 	}
+	if d.Nom == "Darner" { // son dernier journal : ce qu'il dit des mods, des touches, et la fin
+		titre("Darner")
+		j, _ := filepath.Glob(filepath.Join(os.Getenv("LOCALAPPDATA"), "darner", "logs", "darner-play-*native*.log"))
+		var der string
+		var quand time.Time
+		for _, f := range j {
+			if i, e := os.Stat(f); e == nil && !strings.Contains(filepath.Base(f), "pipelines") && i.ModTime().After(quand) {
+				der, quand = f, i.ModTime()
+			}
+		}
+		if der != "" {
+			l("%s", filepath.Base(der))
+			court := func(x string) string {
+				if len(x) > 600 {
+					x = x[:600]
+				}
+				return strings.TrimRight(x, "\r")
+			}
+			t := strings.Split(strings.TrimRight(lire(der), "\r\n"), "\n")
+			re, n := regexp.MustCompile(`this version|mods|darner_input|strangers| WARN | ERROR |panic|fault|removed`), 0
+			for _, x := range t {
+				if n < 150 && re.MatchString(x) {
+					n++
+					l("%s", court(x))
+				}
+			}
+			l("(...)")
+			for _, x := range t[max(0, len(t)-25):] {
+				l("%s", court(x))
+			}
+		}
+	}
 	fichier("vise.ini", 200)
 	fichier("vise.log", 6000)
 	return anonyme(r.String())
