@@ -180,8 +180,12 @@ func fenetre(adresse string) {
 	}
 	defer w.Destroy()
 	h := uintptr(w.Window())
-	oui := int32(1)
-	windows.NewLazySystemDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute").Call(h, 20, uintptr(unsafe.Pointer(&oui)), 4) // barre de titre sombre
+	// Barre de titre crème, texte prune (Windows 11). Windows 10 ignore ces deux réglages.
+	dwm := windows.NewLazySystemDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
+	for _, x := range [][2]uint32{{35, 0x00D9EAF7}, {36, 0x002A1D2F}} {
+		c := x[1]
+		dwm.Call(h, uintptr(x[0]), uintptr(unsafe.Pointer(&c)), 4)
+	}
 	w.SetSize(min(int(980*k), l), min(int(640*k), m), webview2.HintMin)
 	w.Navigate(adresse)
 	w.Run()

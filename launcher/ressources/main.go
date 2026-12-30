@@ -24,9 +24,9 @@ func main() {
 	}
 	rs := winres.ResourceSet{}
 	rs.SetIcon(winres.ID(1), ic)
-	rs.SetManifest(winres.AppManifest{Identity: winres.AssemblyIdentity{Name: "BundleVice.Launcher", Version: [4]uint16{1, 0, 0, 0}}, Description: "Bundle Vice Launcher", Compatibility: winres.Win10AndAbove, ExecutionLevel: winres.AsInvoker, DPIAwareness: winres.DPIPerMonitorV2, UseCommonControlsV6: true, LongPathAware: true})
-	v := version.Info{FileVersion: [4]uint16{1, 0, 0, 0}, ProductVersion: [4]uint16{1, 0, 0, 0}}
-	for k, s := range map[string]string{version.ProductName: "Bundle Vice", version.FileDescription: "Bundle Vice Launcher", version.CompanyName: "Vito98", version.LegalCopyright: "Vito98, licence MIT", version.OriginalFilename: "Bundle Vice Launcher.exe", version.FileVersion: "1.0.0", version.ProductVersion: "1.0.0"} {
+	rs.SetManifest(winres.AppManifest{Identity: winres.AssemblyIdentity{Name: "BundleVice.Launcher", Version: [4]uint16{2, 0, 0, 0}}, Description: "Bundle Vice Launcher", Compatibility: winres.Win10AndAbove, ExecutionLevel: winres.AsInvoker, DPIAwareness: winres.DPIPerMonitorV2, UseCommonControlsV6: true, LongPathAware: true})
+	v := version.Info{FileVersion: [4]uint16{2, 0, 0, 0}, ProductVersion: [4]uint16{2, 0, 0, 0}}
+	for k, s := range map[string]string{version.ProductName: "Bundle Vice", version.FileDescription: "Bundle Vice Launcher", version.CompanyName: "Vito98", version.LegalCopyright: "Vito98, licence MIT", version.OriginalFilename: "Bundle Vice Launcher.exe", version.FileVersion: "2.0.0", version.ProductVersion: "2.0.0"} {
 		v.Set(version.LangDefault, k, s)
 	}
 	rs.SetVersionInfo(v)
