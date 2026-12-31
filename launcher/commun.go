@@ -75,6 +75,7 @@ type Reglages struct {
 	Copie     bool      `json:"copie"`
 	Kerosene  bool      `json:"kerosene"`
 	Photos    bool      `json:"photos"`
+	Sombre    bool      `json:"sombre"`
 	Rapports  []Rapport `json:"rapports"`
 }
 

@@ -153,7 +153,30 @@ func poserWebview() {
 	windows.LoadDLL(f)
 }
 
+// Barre de titre crème et texte prune, ou l'inverse la nuit (Windows 11). Windows 10 ignore ces deux réglages (35 et 36).
+var poignee uintptr
+
+func barreTitre(sombre bool) {
+	if poignee == 0 {
+		return
+	}
+	fond, texte := uint32(0x00D9EAF7), uint32(0x002A1D2F)
+	if sombre {
+		fond, texte = 0x0022131B, 0x00DBEAF8
+	}
+	dwm := windows.NewLazySystemDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
+	for _, x := range [][2]uint32{{35, fond}, {36, texte}} {
+		c := x[1]
+		dwm.Call(poignee, uintptr(x[0]), uintptr(unsafe.Pointer(&c)), 4)
+	}
+}
+
 func fenetre(adresse string) {
+	if regl.Sombre { // la couleur de la page avant qu'elle ne se charge
+		os.Setenv("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", "0xFF1B1322")
+	} else {
+		os.Setenv("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", "0xFFF7EAD9")
+	}
 	poserWebview()
 	if v, e := webviewloader.GetInstalledVersion(); e != nil || v == "" {
 		if boite(tr("sansWebview"), true) {
@@ -179,13 +202,8 @@ func fenetre(adresse string) {
 		return
 	}
 	defer w.Destroy()
-	h := uintptr(w.Window())
-	// Barre de titre crème, texte prune (Windows 11). Windows 10 ignore ces deux réglages.
-	dwm := windows.NewLazySystemDLL("dwmapi.dll").NewProc("DwmSetWindowAttribute")
-	for _, x := range [][2]uint32{{35, 0x00D9EAF7}, {36, 0x002A1D2F}} {
-		c := x[1]
-		dwm.Call(h, uintptr(x[0]), uintptr(unsafe.Pointer(&c)), 4)
-	}
+	poignee = uintptr(w.Window())
+	barreTitre(regl.Sombre)
 	w.SetSize(min(int(980*k), l), min(int(640*k), m), webview2.HintMin)
 	w.Navigate(adresse)
 	w.Run()

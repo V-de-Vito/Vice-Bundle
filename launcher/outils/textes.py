@@ -215,8 +215,8 @@ T.update({
 'pretJouerT':('Bundle Vice {1} est installé sur {2}, à jour.', 'Bundle Vice {1} is installed on {2}, up to date.', 'Bundle Vice {1} está instalado en {2}, al día.', 'Bundle Vice {1} está instalado no {2}, atualizado.'),
 'majPrete':('Mise à jour prête', 'Update ready', 'Actualización lista', 'Atualização pronta'),
 'majPreteT':('La version {2} est là pour {1}. Tu gardes toute ta progression.', 'Version {2} is here for {1}. You keep all your progress.', 'La versión {2} ya está para {1}. Conservas todo tu progreso.', 'A versão {2} chegou para {1}. Você mantém todo o seu progresso.'),
-'actu':('Nouveau : le trafic de bijoux', 'New: the jewelry racket', 'Nuevo: el tráfico de joyas', 'Novo: o tráfico de joias'),
-'actuT':('Vole-les, copie-les au labo, négocie avec quatre acheteurs.', 'Steal it, copy it in the lab, haggle with four buyers.', 'Róbalas, cópialas en el laboratorio y negocia con cuatro compradores.', 'Roube, copie no laboratório e negocie com quatro compradores.'),
+'actu':('Version 3.0.1 : des corrections', 'Version 3.0.1: fixes', 'Version 3.0.1: fixes', 'Version 3.0.1: fixes'),
+'actuT':('Le taxi, les contrats, et les applis qui ne se montraient pas.', 'Taxi rides, contracts, and apps that never showed up.', 'Taxi rides, contracts, and apps that never showed up.', 'Taxi rides, contracts, and apps that never showed up.'),
 'voirCourt':('Voir', 'See', 'Ver', 'Ver'),
 'etapeN':('Étape {1} sur 2', 'Step {1} of 2', 'Paso {1} de 2', 'Etapa {1} de 2'),
 'quelLanceur':('Avec quel lanceur joues-tu ?', 'Which game launcher do you use?', '¿Con qué launcher juegas?', 'Com qual launcher você joga?'),
@@ -242,6 +242,28 @@ T.update({
 'c_crypto':('Mine ta monnaie', 'Mine your own coin', 'Mina tu moneda', 'Minere sua moeda'),
 'hubTitre':('Tout commence par le V orange', 'It all starts with the orange V', 'Todo empieza con la V naranja', 'Tudo começa pelo V laranja'),
 'hubTexte':("L'appli du téléphone, le menu rapide et les guides en jeu.", 'The phone app, the quick menu and the in-game guides.', 'La app del teléfono, el menú rápido y las guías del juego.', 'O app do celular, o menu rápido e os guias no jogo.'),
+})
+# --- 3.0.1. Décision de Vito : français et anglais seulement (l'anglais sert aussi en espagnol et en portugais ; tr, ru, zh retombent dessus).
+def fe(f,e): return (f,e,e,e)
+T.update({
+'cScripts':fe('Scripts de VISE','VISE scripts'),
+'cScriptsOui':fe('Allumés','Turned on'),
+'cScriptsNon':fe('Éteints : aucune appli en jeu. Répare, ou clique sur Jouer.','Turned off: no apps in game. Repair, or click Play.'),
+'fa1':fe('Contrats : la photo de la cible, ses habits, la voiture à chercher et à quelle distance elle est.',"Contracts: the target's photo, his clothes, which car to look for and how far away he is."),
+'fa2':fe("Vice Imo : tous les commerces ont leur photo, 175 nouvelles prises en jeu.",'Vice Imo: every business now has its photo, 175 new ones taken in game.'),
+'fa3':fe("Launcher : un mode sombre. La lune, en haut, ou dans les Réglages.",'Launcher: a dark mode. The moon at the top, or in Settings.'),
+'fb7':fe("Menu rapide au clavier : ses touches (flèches, Entrée, Retour arrière) ne font plus rien d'autre dans le jeu tant qu'il est ouvert.",'Quick menu with a keyboard: its keys (arrows, Enter, Backspace) no longer do anything else in the game while it is open.'),
+'oSombre':fe('Mode sombre','Dark mode'),
+'oSombreT':fe('Le bord de mer, la nuit','The seafront, at night'),
+'fb1':fe("Taxi : le client monte dans ta voiture au lieu de rester sur le trottoir et d'annuler la course.",'Taxi: the customer gets in your car instead of staying on the sidewalk and cancelling the ride.'),
+'fb2':fe("Contrats : plus aucun garde ne ressemble à la cible, et le point rouge la suit même si le jeu refuse de le déplacer.",'Contracts: no guard looks like the target anymore, and the red dot follows him even if the game refuses to move it.'),
+'fb3':fe("VODKA Continued : si les scripts de VISE sont éteints, l'installation et le bouton Jouer les rallument. Sans eux, aucune appli n'apparaissait.",'VODKA Continued: if VISE scripts are turned off, the install and the Play button turn them back on. Without them, no app showed up.'),
+'fb4':fe("Dépannage et rapport de bug : ils disent maintenant si les scripts de VISE sont éteints.",'Troubleshoot and bug report: they now tell you if VISE scripts are turned off.'),
+'fb5':fe("Taxi : une adresse dans une rue piétonne se dépose depuis la rue d'à côté, et c'est elle que montre le GPS.",'Taxi: an address on a pedestrian street is dropped off from the nearest road, and that is what the GPS shows.'),
+'fb6':fe('Tank : refait. Il descend de la voiture avec toi, sort son arme pour te défendre, et ne se retourne plus contre toi quand la police arrive.','Tank: redone. He gets out of the car with you, pulls his gun to defend you, and no longer turns on you when the police show up.'),
+'fc2':fe("Le taxi, les contrats et les nouvelles photos ont été joués sur Darner, pas encore sur les autres lanceurs.",'Taxi, contracts and the new photos were played on Darner, not yet on the other launchers.'),
+'fc3':fe("Tank te défend, mais ce n'est pas encore un génie. Le blocage du clavier dans le menu rapide est tout neuf : dis-nous si une touche passe encore.","Tank defends you, but he's no genius yet. The keyboard lock in the quick menu is brand new: tell us if a key still gets through."),
+'fc1':fe("La dernière version de VISE s'installe toute seule. La 1.2.5 a tourné sur Darner, pas encore sur les autres lanceurs.",'The latest VISE installs by itself. 1.2.5 ran on Darner, not yet on the other launchers.'),
 })
 for k,v in T.items():
     assert len(v)==4 and all(v),k

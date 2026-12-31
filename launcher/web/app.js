@@ -26,6 +26,7 @@ const NEUF = (a, b) => { const x = (a || '0').split('.').map(Number), y = (b || 
 const APPLIS = [['hub', 'Bundle Vice', '#ffb38a', '#4a1d2b', 'j_menu'], ['empire', 'Vice Empire', '#ff8a99', '#4b1526', 'j_labo'], ['imo', 'Vice Imo', '#7fe0b4', '#0e3d31'], ['auto', 'Vice Auto', '#ffb46b', '#4a2408'], ['garage', 'Vice Garage', '#8fc6ff', '#10304f'], ['casino', 'Casino', '#d0b0ff', '#33175c', 'j_combat'], ['jobs', 'Vice Jobs', '#ffd866', '#4a3706', 'j_taxi'], ['bourse', 'apBourse', '#6fe3a0', '#0c3a24'], ['crypto', 'Vice Crypto', '#ffda00', '#3b2f00']];
 // Le journal des versions : [titre, clés]. Une nouvelle version s'ajoute en haut.
 const VERSIONS = [
+  { v: '3.0.1', nouveau: ['fa1', 'fa2', 'fa3'], corrige: ['fb1', 'fb5', 'fb6', 'fb7', 'fb2', 'fb3', 'fb4'], connu: ['fc3', 'fc2', 'fc1', 'dc2'] },
   { v: '3.0.0', nouveau: ['ea1', 'ea2', 'ea3', 'ea4', 'ea5', 'ea6', 'ea7', 'ea9', 'ea8'], corrige: ['eb1', 'eb2', 'eb3', 'eb4'], connu: ['ec1', 'dc2', 'x1', 'x2', 'x3', 'x4', 'x5'] },
   { v: '2.2.0', nouveau: ['da1', 'da2', 'da3', 'da4', 'da5', 'da6', 'da7', 'da8'], corrige: ['db1', 'db2', 'db3'], connu: ['dc1', 'dc2', 'x1', 'x2', 'x3', 'x4', 'x5'] },
   { v: '2.0.1', nouveau: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], corrige: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11'], connu: ['x1', 'x2', 'x3', 'x4', 'x5'] },
@@ -40,7 +41,7 @@ const CREDITS = [
 const NAV = [['accueil', 'accueil'], ['decouvrir', 'decouvrir'], ['nouveautes', 'nouv'], ['depannage', 'aide']];
 const ONGLETS = ['depannage', 'bug', 'traduire', 'credits']; // les pages de l'aide
 const PERE = { progression: 'accueil', termine: 'accueil', installer: 'accueil', envoye: 'depannage', bug: 'depannage', traduire: 'depannage', credits: 'depannage' };
-const COEUR = 'M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', DROITE = 'M9 5l7 7-7 7', GAUCHE = 'M15 5l-7 7 7 7', PLUS = 'M12 5v14M5 12h14';
+const COEUR = 'M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', DROITE = 'M9 5l7 7-7 7', GAUCHE = 'M15 5l-7 7 7 7', PLUS = 'M12 5v14M5 12h14', LUNE = 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', SOLEIL = 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19';
 const onglets = () => h('div', { c: 'onglets' }, ONGLETS.map((k) => h('button', { c: k === (ecran === 'envoye' ? 'bug' : ecran) ? 'on' : '', 'data-p': k, clic: () => aller(k) }, t(k))));
 
 // L'appel aux retours : en grand (page Mises à jour) ou en une bande (accueil, fin d'installation).
@@ -53,12 +54,12 @@ const bande = (court) => h('div', { c: 'bande' }, ic(BULLE, 26, 2.2), h('div', {
 // Le don : volontaire, il ne débloque rien.
 const don = () => h('section', { c: 'don' }, ic('M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', 34, 2.2), h('div', { style: 'flex:1;min-width:0' }, h('h2', {}, t('donTitre')), h('p', { c: 'doux' }, t('donTexte')), h('p', { c: 'pale' }, t('donMerci'))), h('button', { c: 'b or', style: 'white-space:nowrap', clic: () => faire('ouvrir', { cle: 'don' }) }, t('donBouton')));
 
-const COTE = h('div', { c: 'cote' }, h('img', { src: 'img/cote.svg', alt: '' })); // toujours le même, pour ne pas clignoter
+const COTE = h('div', { c: 'cote' }, h('img', { alt: '' })); // toujours le même, pour ne pas clignoter
 const P = {};
 P.nouveautes = () => {
   const liste = (titre, l, d, coul) => l && h('div', { c: 'col', style: 'gap:9px' }, h('h3', { style: 'color:' + coul }, t(titre)), l.map((k) => h('div', { c: 'point' }, h('span', { style: 'color:' + coul }, ic(d, 18, 2.8)), h('span', {}, t(k)))));
   return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('nouv')), h('p', { c: 'intro' }, t('majIntro'))),
-    VERSIONS.map((x, i) => { const la = S.ver === i; return h('section', { c: 'boite ver' }, h('button', { c: 'tv', 'aria-expanded': String(la), clic: () => { S.ver = la ? -1 : i; dessiner(); } }, h('h2', {}, t('majAvant', x.v)), E.bundle === x.v && h('span', { c: 'etq', style: 'background:#cfe6d2' }, t('dejaInstalleIci')), ic(la ? 'M5 12h14' : PLUS, 20, 2.6)),
+    VERSIONS.map((x, i) => { const la = S.ver === i; return h('section', { c: 'boite ver' }, h('button', { c: 'tv', 'aria-expanded': String(la), clic: () => { S.ver = la ? -1 : i; dessiner(); } }, h('h2', {}, t('majAvant', x.v)), E.bundle === x.v && h('span', { c: 'etq', }, t('dejaInstalleIci')), ic(la ? 'M5 12h14' : PLUS, 20, 2.6)),
       la && (x.corrige ? h('div', { c: 'deux2' }, h('div', { c: 'col', style: 'gap:20px' }, liste('majNouveau', x.nouveau, PLUS, 'var(--accent)'), liste('majConnu', x.connu, NON, 'var(--orange)')), liste('majCorrige', x.corrige, OK, 'var(--vert)')) : liste('majNouveau', x.nouveau, PLUS, 'var(--accent)'))); }),
     h('p', { c: 'rappel' }, ic('M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20h4', 20, 2.2), h('span', {}, t('rappel'))), appel(), don());
 };
@@ -151,7 +152,7 @@ P.reglages = () => {
   const r = E.reglages, j = jeu(), opt = (cle, on, k, off) => h('button', { c: 'opt' + (on ? ' on' : ''), role: 'switch', 'aria-checked': String(!!on), disabled: off, clic: () => faire('option', { cle, oui: !on }) }, h('span', {}, h('b', {}, t(k)), h('span', { c: 'pale' }, t(k + 'T'))), h('span', { c: 'inter' }, h('i')));
   const autres = (E.jeux || []).filter((x) => j && x !== j && x.progres);
   const sur = (k, texte, f, c, ...a) => h('button', { c: c, disabled: !j || !j.installe, clic: () => { if (S.sur !== k) { S.sur = k; dessiner(); } else { S.sur = ''; f(); } } }, t(S.sur === k ? 'confirmer' : texte, ...a));
-  return h('div', { c: 'page' }, h('div', { c: 'col', style: 'gap:6px;max-width:760px;flex:1' }, h('h1', { style: 'margin-bottom:12px' }, t('reglages')), opt('auto', r.auto, 'oAuto'), opt('copie', r.copie, 'oCopie'), opt('pause', j && j.pause, 'oPause', !j || !j.installe),
+  return h('div', { c: 'page' }, h('div', { c: 'col', style: 'gap:6px;max-width:760px;flex:1' }, h('h1', { style: 'margin-bottom:12px' }, t('reglages')), opt('auto', r.auto, 'oAuto'), opt('copie', r.copie, 'oCopie'), opt('pause', j && j.pause, 'oPause', !j || !j.installe), opt('sombre', r.sombre, 'oSombre'),
     h('div', { c: 'outils', style: 'margin-top:18px' }, h('button', { c: 'b', disabled: !j, clic: () => faire('ouvrir', { cle: 'mod' }) }, t('oDossier')), h('button', { c: 'b', disabled: !j, clic: () => faire('ouvrir', { cle: 'journal' }) }, t('oJournal')), sur('retour', 'oRetour', () => lancer('retour'), 'b'), h('button', { c: 'b', clic: () => aller('installer') }, t('oChanger'))),
     autres.length > 0 && h('div', { c: 'boite', style: 'margin-top:18px' }, h('h3', {}, t('progresTitre')), h('p', { c: 'doux', style: 'font-size:15px' }, t('progresTexte')), autres.map((x) => sur('p' + x.dossier, 'progresBouton', async () => { if (await faire('progression', { jeu: x.dossier })) mot('progresFait'); }, 'b', x.nom, x.progres))),
     j && j.installe && !j.pause && h('div', { c: 'boite', style: 'margin-top:18px' }, h('h3', {}, t('sauveTitre')), h('p', { c: 'doux', style: 'font-size:15px' }, t('sauveTexte')),
@@ -187,11 +188,13 @@ async function envoyer() { if (!S.quoi.trim()) return mot('bugVide'); S.occupe =
 
 function dessiner() {
   document.documentElement.lang = E.reglages.langue;
+  const nuit = !!E.reglages.sombre, dessin = (e, n) => { const f = `img/${n}${nuit ? '-nuit' : ''}.svg`; if (e.getAttribute('src') !== f) e.setAttribute('src', f); };
+  document.documentElement.classList.toggle('nuit', nuit); dessin(document.getElementById('decor'), 'scene'); dessin(COTE.firstChild, 'cote');
   const nav = document.getElementById('nav'), page = document.getElementById('page'), foc = document.activeElement && document.activeElement.id, haut = page.scrollTop, qui = PERE[ecran] || ecran;
   document.body.classList.toggle('mer', ecran === 'accueil');
   const lien = (k, texte, ...x) => h('button', { c: 'l' + (k === qui ? ' on' : ''), 'data-p': k, 'aria-current': k === qui ? 'page' : null, clic: () => { if (k === 'decouvrir') S.fiche = false; aller(k === 'accueil' && E.tache && !E.tache.finie ? 'progression' : k); } }, x, texte && t(texte));
   nav.replaceChildren(h('button', { c: 'logo', 'aria-label': t('accueil'), clic: () => aller(E.tache && !E.tache.finie ? 'progression' : 'accueil') }, h('img', { src: 'img/ic_hub.png', alt: '' }), h('span', {}, 'Bundle Vice')), ...NAV.map((n) => lien(n[0], n[1])),
-    h('div', { c: 'fin' }, h('button', { c: 'l', title: t('donTitre'), 'aria-label': t('donTitre'), clic: () => aller('credits') }, ic(COEUR, 20, 2.3)), h('button', { c: 'l', id: 'langueLauncher', 'aria-expanded': String(S.menu), 'aria-label': t('langueLauncher'), clic: () => { S.menu = !S.menu; dessiner(); } }, LG[E.reglages.langue], ic('M6 9l6 6 6-6', 16, 2.8)), lien('reglages', 'reglages')),
+    h('div', { c: 'fin' }, h('button', { c: 'l', title: t('donTitre'), 'aria-label': t('donTitre'), clic: () => aller('credits') }, ic(COEUR, 20, 2.3)), h('button', { c: 'l', id: 'nuit', title: t('oSombre'), 'aria-label': t('oSombre'), 'aria-pressed': String(nuit), clic: () => faire('option', { cle: 'sombre', oui: !nuit }) }, ic(nuit ? SOLEIL : LUNE, 20, 2.3)), h('button', { c: 'l', id: 'langueLauncher', 'aria-expanded': String(S.menu), 'aria-label': t('langueLauncher'), clic: () => { S.menu = !S.menu; dessiner(); } }, LG[E.reglages.langue], ic('M6 9l6 6 6-6', 16, 2.8)), lien('reglages', 'reglages')),
     ...(S.menu ? [h('div', { c: 'langues', role: 'group', 'aria-label': t('langueLauncher') }, Object.keys(LG).map((g) => h('button', { c: g === E.reglages.langue ? 'on' : '', 'aria-pressed': String(g === E.reglages.langue), clic: () => { S.menu = false; faire('langue', { langue: g }); } }, LG[g])), h('button', { c: 'plus', clic: () => aller('traduire') }, ic(PLUS, 18, 3), t('ajouterLangue')))] : []));
   page.replaceChildren(P[ecran]());
   page.scrollTop = haut;

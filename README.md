@@ -20,7 +20,7 @@
 - To add the apps, the mod loads files into the game while it runs. Some viruses use the same method, so antivirus tools are wary of it. Most mods of this kind have the same problem.
 - Bundle Vice Launcher is new and not signed, because a signing certificate is not free. Windows may say "unknown publisher".
 - When you play, a tiny file (`vice-maj.asi`) asks GitHub once for the number of the latest version, to tell you when an update is out. It sends nothing about you.
-- With a keyboard and mouse, another one (`vice-souris.asi`) reads the mouse, only while one of our menus is open.
+- With a keyboard and mouse, another one (`vice-souris.asi`) reads the mouse, only while one of our menus is open, and the few keys of the quick menu while it is open.
 - `x3GPS.asi`, by Alexr03, works out better GPS routes.
 - The launcher runs an install script and downloads updates of the mod from this page, which can also look suspicious.
 
@@ -46,7 +46,7 @@ What you can check: only download it from the [releases of this page](../../rele
 - Pour ajouter les applis, le mod charge des fichiers dans le jeu pendant qu'il tourne. Certains virus utilisent la même méthode, donc les antivirus s'en méfient. La plupart des mods de ce genre ont le même problème.
 - Bundle Vice Launcher est nouveau et n'est pas signé, car un certificat de signature est payant. Windows peut afficher « éditeur inconnu ».
 - Quand tu joues, un tout petit fichier (`vice-maj.asi`) demande une fois à GitHub le numéro de la dernière version, pour te dire quand une mise à jour est sortie. Il n'envoie rien sur toi.
-- Au clavier et à la souris, un autre (`vice-souris.asi`) lit la souris, seulement pendant qu'un de nos menus est ouvert.
+- Au clavier et à la souris, un autre (`vice-souris.asi`) lit la souris, seulement pendant qu'un de nos menus est ouvert, et les quelques touches du menu rapide tant qu'il est ouvert.
 - `x3GPS.asi`, par Alexr03, calcule de meilleurs trajets GPS.
 - Le launcher lance un script d'installation et télécharge les mises à jour du mod depuis cette page, ce qui peut aussi paraître suspect.
 

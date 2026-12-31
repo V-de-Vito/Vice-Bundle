@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/hex"
 	"encoding/json"
+	"io"
 	"io/fs"
 	"net"
 	"net/http"
@@ -16,7 +17,7 @@ import (
 )
 
 const (
-	Version = "2.0.0"
+	Version = "2.0.1"
 	Titre   = "Bundle Vice"
 )
 
@@ -159,6 +160,9 @@ func traiter(quoi string, d demande) any {
 			regl.Kerosene = d.Oui
 		case "photos":
 			regl.Photos = d.Oui
+		case "sombre":
+			regl.Sombre = d.Oui
+			barreTitre(d.Oui)
 		case "pause":
 			if jeuOuvert() {
 				return map[string]string{"erreur": "jeuOuvert"}
@@ -206,6 +210,9 @@ func traiter(quoi string, d demande) any {
 		}
 		return verifier(jeu)
 	case "jouer":
+		if !jeuOuvert() && len(fiche(jeu)) > 0 { // un lanceur peut les avoir recoupés depuis l'installation
+			rallumerScripts(jeu)
+		}
 		p := exeLanceur(jeu)
 		if p == "" || lancerExe(p) != nil {
 			return map[string]string{"erreur": "pasLance"}
@@ -269,6 +276,15 @@ func serveur() string {
 	hote := l.Addr().String()
 	m := http.NewServeMux()
 	m.Handle("/"+secret+"/", http.StripPrefix("/"+secret, http.FileServer(http.FS(racine))))
+	m.HandleFunc("/"+secret+"/{$}", func(w http.ResponseWriter, _ *http.Request) { // déjà de nuit au premier affichage : pas d'éclair clair
+		b, _ := fichiersWeb.ReadFile("web/index.html")
+		s := string(b)
+		if regl.Sombre {
+			s = strings.Replace(s, "<html ", `<html class="nuit" `, 1)
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		io.WriteString(w, s)
+	})
 	m.HandleFunc("/"+secret+"/api/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != "POST" || r.Header.Get("X-Launcher") != "1" {
 			http.Error(w, "non", 403)

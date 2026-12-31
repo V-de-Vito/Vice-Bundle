@@ -210,6 +210,27 @@ func reprendre(jeu string) error {
 	return os.RemoveAll(p)
 }
 
+// ------------------------------------------------------------------ les scripts de VISE
+
+// Vu chez un joueur : VODKA Continued avait écrit un vise.ini avec « enable_luau_watch = false ». Tous les fichiers étaient là, et aucune appli en jeu.
+var reCoupe = regexp.MustCompile(`(?mi)^([ \t]*enable_luau_watch[ \t]*=[ \t]*)(?:false|0)([ \t]*(?:[#;][^\r\n]*)?\r?)$`)
+
+func luauAsi(jeu string) string { return filepath.Join(jeu, "plugins", "vise-luau.asi") }
+func scriptsAllumes(jeu string) bool {
+	return !reCoupe.MatchString(lire(filepath.Join(jeu, "vise.ini"))) && existe(luauAsi(jeu))
+}
+
+// Remet les scripts en marche ; le reste de vise.ini ne bouge pas.
+func rallumerScripts(jeu string) {
+	f := filepath.Join(jeu, "vise.ini")
+	if b, e := os.ReadFile(f); e == nil && reCoupe.Match(b) {
+		os.WriteFile(f, reCoupe.ReplaceAll(b, []byte("${1}true${2}")), 0o644)
+	}
+	if off := filepath.Join(jeu, "plugins", ".disabled", "vise-luau.asi"); !existe(luauAsi(jeu)) && existe(off) {
+		os.Rename(off, luauAsi(jeu))
+	}
+}
+
 // ------------------------------------------------------------------ vérifier
 
 type Controle struct {
@@ -263,6 +284,9 @@ func verifier(jeu string) []Controle {
 	v := versionVise(jeu)
 	ini := strings.ToLower(lire(filepath.Join(jeu, "vise.ini")))
 	aj("cVise", v != "" && ini != "", "cViseOui", "cViseNon", v)
+	if v != "" && ini != "" {
+		aj("cScripts", scriptsAllumes(jeu), "cScriptsOui", "cScriptsNon", "")
+	}
 	switch nomJeu(jeu) {
 	case "Coroq":
 		h := strings.ReplaceAll(filepath.Join(jeu, "vise_coroq_hook.dll"), `\`, `\\`)

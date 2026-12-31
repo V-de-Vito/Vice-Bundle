@@ -40,3 +40,4 @@ func fenetre(adresse string) {
 	os.WriteFile(filepath.Join(os.TempDir(), "adresse.txt"), []byte(adresse), 0o644)
 	select {}
 }
+func barreTitre(bool) {}

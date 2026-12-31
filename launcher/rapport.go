@@ -55,6 +55,14 @@ func faireRapport(jeu string, b Bug) string {
 	l("Jeu / Game : %s, %s", d.Nom, jeu)
 	l("VISE : %s", d.Vise)
 	l("Kerosene : %v", existe(filepath.Join(jeu, "plugins", "Kerosene.asi")))
+	switch {
+	case reCoupe.MatchString(lire(filepath.Join(jeu, "vise.ini"))):
+		l("Scripts : COUPES dans vise.ini / TURNED OFF in vise.ini (enable_luau_watch = false)")
+	case !existe(luauAsi(jeu)):
+		l("Scripts : vise-luau.asi absent / missing")
+	default:
+		l("Scripts : ok")
+	}
 	if b.Quoi != "" {
 		titre("Le joueur / The player")
 		l("%s", b.Sujet)
