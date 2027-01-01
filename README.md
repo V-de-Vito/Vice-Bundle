@@ -69,14 +69,18 @@ Run a drug empire, buy property, collect cars, drive a taxi, play the market, fi
 
 ## 🇬🇧 English
 
-### New in 3.0
+### New in 3.0.2
 
-![New in 3.0](images/02-whats-new.jpg)
+![New in 3.0.2](images/02-whats-new.jpg)
 
-- 📱 **One app for everything**: a single orange V on your phone opens the eight apps and shows what is waiting for you.
-- ⚡ **The quick menu**, anywhere, without your phone: RB + D-pad down, or the B key.
-- 💎 **Stolen jewelry**: steal it, copy it in your lab, haggle with four buyers.
-- 🎯 **Guarded contracts**, 🧭 **smart GPS** with a thin blue line, 🎓 **guides** in the game.
+- 🏁 **Fair races.** Rivals no longer catch up by magic, in every race with a ranking. In the V app, Settings, pick one of three: fair, **fair catch-up** (they catch up with you, then go back to their real performance) or the original game.
+- 🧭 **A GPS line that stays whole.** Smooth, even in turns. It also works in missions and activities, and turns pink for the game's own.
+- 🏠 **Your houses lock.** Every house and garage you own is locked when the game starts, and locks again as soon as you walk away. In front of the door, hold D-pad left (or the left arrow) to open.
+- 🔓 **Pick any lock.** One press of D-pad left in front of a locked door, and it opens. The game's own snap gun is also offered on many more doors.
+- 🔫 **Weapons indoors.** You can draw your weapons inside buildings, outside missions. V app, Settings, to turn it off. Based on Kerosene's No Restricted Areas.
+- 🧩 **Bonus mods in the launcher.** Special Weapons Buyable, Realistic Guns, Leonida Outfitters and Enhanced Gore: install, update or remove them, on the launcher you choose. They always come from their author's page.
+- 🎮 **Mandy**, and **Suspect** with Suspect Native. The launcher now explains each game launcher in one sentence.
+- 🌍 **The whole launcher is translated** into English, French, Spanish, Portuguese, Russian, Chinese and Turkish.
 
 ### How to start
 
@@ -104,7 +108,7 @@ All eight apps share the same money. The mod steps aside during story missions. 
 
 ### What you need
 
-- GTA VI, build **1.0.2.1**, played offline with **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila** or **Darner**. On Tequila, leave "Experimental: Native PC renderer" off. With Larp More Better 0.9, use "Prepare to Play" and start the game once first.
+- GTA VI, build **1.0.2.1**, played offline with **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila**, **Darner**, **Mandy** or **Suspect** (Suspect Native only). On Tequila, leave "Experimental: Native PC renderer" off. With Larp More Better 0.9, use "Prepare to Play" and start the game once first.
 - Windows. VISE and Kerosene are included, you don't need to install them yourself.
 
 ### Install
@@ -138,7 +142,7 @@ This one happens inside the graphics driver, probably when Windows runs short of
 
 ### Translate the mod
 
-Bundle Vice Launcher, **Help**, then **Translate**: write the name of your language, fill in the file with Notepad, check it, send it. Without the launcher, use the `TRANSLATE - TRADUCTION` folder. Unfinished files are welcome, and you will be credited.
+Bundle Vice Launcher, **Help**, then **Translate**: write the name of your language, fill in the file with Notepad, check it, send it. Without the launcher, use the `TRANSLATE - TRADUCTION` folder. The texts added in 3.0.2 are still in French: they are at the top of the file. Unfinished files are welcome, and you will be credited.
 
 ### Found a bug?
 
@@ -153,12 +157,16 @@ The mod is free and will stay free: a donation unlocks nothing. I develop it wit
 
 ## 🇫🇷 Français
 
-### Nouveau dans la 3.0
+### Nouveau dans la 3.0.2
 
-- 📱 **Une seule appli pour tout** : un seul V orange sur ton téléphone ouvre les huit applis et montre ce qui t'attend.
-- ⚡ **Le menu rapide**, partout, sans téléphone : RB + flèche du bas, ou la touche B.
-- 💎 **Le trafic de bijoux** : vole-les, copie-les au labo, négocie avec quatre acheteurs.
-- 🎯 **Des contrats avec des gardes**, 🧭 **un GPS malin** avec une fine ligne bleue, 🎓 **des guides** dans le jeu.
+- 🏁 **Des courses sans triche.** Les rivaux ne rattrapent plus par magie, dans toutes les courses avec un classement. Dans l'appli V, Réglages, trois choix : sans triche, **rattrapage loyal** (ils te rattrapent, puis reprennent leurs vraies performances) ou jeu d'origine.
+- 🧭 **Une ligne GPS qui reste entière.** Fluide, même dans les virages. Elle marche aussi en mission et en activité, et passe au rose pour celles du jeu.
+- 🏠 **Tes maisons se ferment à clé.** Toutes tes maisons et tes garages sont fermés au lancement du jeu, et se referment dès que tu t'éloignes. Devant la porte, maintiens flèche gauche pour ouvrir.
+- 🔓 **Crochète n'importe quelle serrure.** Un appui sur flèche gauche devant une porte verrouillée, et elle s'ouvre. Le pistolet à pression du jeu est aussi proposé sur beaucoup plus de portes.
+- 🔫 **Tes armes dans les intérieurs.** Tu peux les sortir dans les bâtiments, hors mission. Appli V, Réglages, pour couper. D'après « No Restricted Areas » de Kerosene.
+- 🧩 **Des mods bonus dans le launcher.** Special Weapons Buyable, Realistic Guns, Leonida Outfitters et Enhanced Gore : installe-les, mets-les à jour ou retire-les, sur le lanceur de ton choix. Ils viennent toujours de la page de leur auteur.
+- 🎮 **Mandy**, et **Suspect** avec Suspect Native. Le launcher explique maintenant chaque lanceur du jeu en une phrase.
+- 🌍 **Le launcher est entièrement traduit** en français, anglais, espagnol, portugais, russe, chinois et turc.
 
 ### Comment commencer
 
@@ -183,7 +191,7 @@ Les huit applis partagent le même argent. Le mod s'efface pendant les missions 
 
 ### Ce qu'il te faut
 
-- GTA VI, version **1.0.2.1**, joué hors ligne avec **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila** ou **Darner**. Sur Tequila, laisse « Experimental: Native PC renderer » désactivé. Avec Larp More Better 0.9, fais « Prepare to Play » et lance le jeu une fois avant.
+- GTA VI, version **1.0.2.1**, joué hors ligne avec **VODKA**, **LARP** (Larp More Better), **Coroq**, **Tequila**, **Darner**, **Mandy** ou **Suspect** (Suspect Native seulement). Sur Tequila, laisse « Experimental: Native PC renderer » désactivé. Avec Larp More Better 0.9, fais « Prepare to Play » et lance le jeu une fois avant.
 - Windows. VISE et Kerosene sont inclus, tu n'as pas à les installer toi-même.
 
 ### Installation
@@ -217,7 +225,7 @@ Ce crash arrive dans le pilote de la carte graphique, sans doute quand Windows m
 
 ### Traduire le mod
 
-Bundle Vice Launcher, **Aide**, puis **Traduire** : écris le nom de ta langue, remplis le fichier avec le Bloc-notes, vérifie-le, envoie-le. Sans le launcher, prends le dossier `TRANSLATE - TRADUCTION`. Même incomplet, ton fichier est utile, et tu seras crédité.
+Bundle Vice Launcher, **Aide**, puis **Traduire** : écris le nom de ta langue, remplis le fichier avec le Bloc-notes, vérifie-le, envoie-le. Sans le launcher, prends le dossier `TRANSLATE - TRADUCTION`. Les textes ajoutés dans la 3.0.2 sont encore en français : ils sont en haut du fichier. Même incomplet, ton fichier est utile, et tu seras crédité.
 
 ### Un bug ?
 
@@ -239,6 +247,8 @@ A huge thank you to the authors of the mods that inspired this bundle, or whose 
 Un grand merci aux auteurs des mods dont le bundle s'inspire, ou dont il réutilise des fonctionnalités :
 
 letilav0 (VISE) · ACDevkit (Kerosene) · Ethan Aldrich (ViceHook) · Sylvester (VICEHUSTLING) · Yasuyoshi (Vice Imo, Vice Crypto, speedometer / compteur) · pictoe (Vice Living) · THUOT (Vente d'arme) · SIEMIPIER (Bank Heist Mod) · ADR821 (VC Network) · Leering (PandaMart) · AvixWinner (Open All Interiors) · GusM (AUTOVice) · Vadim Pavliukevich (Tee Time) · eyedeuh (Fight Club VI, with permission / avec son accord) · DurtyFree (GTA VI Data Dumps) · dazacode (phone-kit) · bagelshootingvertigo (vise-trailer) · Piixell (Palmshift) · gtadb.org · rage.tools · fbritoferreira (Open GTA 6 Map) · Alexr03 (x3GPS)
+
+**3.0.2** : Hotline (NO RUBBERBANDING) · Glenn McClelland (Fair Races) · artinMirzay, ACDevkit, fxceless (No Restricted Areas)
 
 **Translations / Traductions** : yukisleep (Русский) · GANK2022 (简体中文) · Saempty (Türkçe)
 
