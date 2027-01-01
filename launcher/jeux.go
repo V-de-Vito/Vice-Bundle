@@ -1,6 +1,6 @@
 package main
 
-// Où sont VODKA, Tequila, LARP et Coroq ? Les mêmes règles que l'installateur.
+// Où sont VODKA, Tequila, LARP, Darner, Coroq, Mandy et Suspect ? Les mêmes règles que l'installateur.
 
 import (
 	"encoding/json"
@@ -22,12 +22,13 @@ type Jeu struct {
 	Langue   string `json:"langue"`
 	Vise     string `json:"vise"`
 	Progres  string `json:"progres"`
+	Sorte    string `json:"sorte"` // la phrase qui l'explique : lx_<sorte>
 }
 
 var (
-	reMoteur = regexp.MustCompile(`(?i)^(vodka|tequila|larp).*\.exe$`)
+	reMoteur = regexp.MustCompile(`(?i)^(vodka|tequila|larp|leonida).*\.exe$`)
 	rePas    = regexp.MustCompile(`(?i)launcher|setup|install|updat|mods|modman|fixer`)
-	reNoms   = regexp.MustCompile(`(?i)vodka|tequila|larp|lmb|darner`)
+	reNoms   = regexp.MustCompile(`(?i)vodka|tequila|larp|lmb|darner|mandy|suspect|leonida`)
 )
 
 func moteurs(d string) []string {
@@ -78,6 +79,46 @@ func darnerNatif(d string) (natif string, darner bool) {
 	return "", true
 }
 
+// Suspect Native (Suspect, ex VICtory Suspect) : un Darner modifié. suspect-native.exe fabrique le jeu dans « native »
+// (%LOCALAPPDATA%\Suspect\native\native). Rend ce dossier, « » s'il n'est pas encore fabriqué ; suspect : faux si ce n'est pas lui.
+func suspectNatif(d string) (natif string, suspect bool) {
+	for _, h := range []string{d, filepath.Dir(d), filepath.Join(d, "native")} {
+		if !existe(filepath.Join(h, "suspect-native.exe")) {
+			continue
+		}
+		if strings.EqualFold(filepath.Base(h), "native") && existe(filepath.Join(h, "suspect_native.dll")) {
+			continue // c'est déjà le jeu
+		}
+		n := filepath.Join(h, "native")
+		if existe(filepath.Join(n, "suspect-native.exe")) && (existe(filepath.Join(n, "suspect_native.dll")) || existe(filepath.Join(n, "darner_native.dll"))) {
+			return n, true
+		}
+		return "", true
+	}
+	return "", false
+}
+
+// Mandy : son lanceur retient où est leonida.exe. VISE va à côté.
+func dossierMandy() string {
+	a := os.Getenv("APPDATA")
+	if a == "" {
+		return ""
+	}
+	var c struct {
+		Paths struct {
+			LeonidaExe string `json:"leonidaExe"`
+		} `json:"paths"`
+		InstallDir string `json:"installDir"`
+	}
+	if json.Unmarshal([]byte(lire(filepath.Join(a, "app.mandy.launcher", "launcher-config.json"))), &c) != nil {
+		return ""
+	}
+	if c.Paths.LeonidaExe != "" {
+		return c.Paths.LeonidaExe
+	}
+	return c.InstallDir
+}
+
 // Darner écrit dans ses journaux où il a mis le jeu : n'importe quel nom, n'importe quel disque.
 var reDarner = regexp.MustCompile(`(?m)^native\s+(?:wrote [^\r\n]* to )?(\S[^\r\n]*?[\\/]native)(?:[\\/]darner\.exe)?[ \t]*\r?$`)
 
@@ -125,6 +166,13 @@ func dossierJeu(p string) string {
 	if !i.IsDir() {
 		fichier, p = strings.ToLower(filepath.Base(p)), filepath.Dir(p)
 	}
+	if n, s := suspectNatif(p); s {
+		return n
+	}
+	// « native » de Mandy et de Tequila : le même lanceur, un cran au-dessus (VISE y sert les deux moteurs de Mandy)
+	if _, d := darnerNatif(p); !d && strings.EqualFold(filepath.Base(p), "native") && len(moteurs(filepath.Dir(p))) > 0 {
+		p = filepath.Dir(p)
+	}
 	// (un autre lanceur dans le même dossier que Darner : c'est lui, sauf si on désigne darner.exe ou native)
 	if n, d := darnerNatif(p); d {
 		autre, _ := lmbNatif(p)
@@ -160,6 +208,9 @@ func nomJeu(d string) string {
 	if c := dossierCoroq(); c != "" && strings.EqualFold(d, c) {
 		return "Coroq"
 	}
+	if n, _ := suspectNatif(d); n != "" && strings.EqualFold(filepath.Base(d), "native") {
+		return "Suspect"
+	}
 	if n, _ := darnerNatif(d); n != "" && strings.EqualFold(filepath.Base(d), "native") {
 		return "Darner"
 	}
@@ -172,6 +223,8 @@ func nomJeu(d string) string {
 		return "VODKA"
 	case strings.Contains(m, "tequila"):
 		return "Tequila"
+	case strings.Contains(m, "leonida"):
+		return "Mandy"
 	case existe(filepath.Join(filepath.Dir(d), "larp-launcher.exe")):
 		return "Larp More Better"
 	}
@@ -194,6 +247,10 @@ func chercherJeux() []Jeu {
 	aj(regl.Dossiers...)
 	aj(dossierCoroq())
 	aj(journauxDarner()...)
+	aj(dossierMandy())
+	if l := os.Getenv("LOCALAPPDATA"); l != "" {
+		aj(filepath.Join(l, "Suspect", "native"))
+	}
 	if a := os.Getenv("APPDATA"); a != "" {
 		for _, n := range []string{"app.skuza.vodka", "app.tequila.launcher"} {
 			var c struct {
@@ -249,6 +306,9 @@ func chercherJeux() []Jeu {
 			if n, _ := darnerNatif(p); n != "" {
 				toutes = append(toutes, n)
 			}
+			if n, _ := suspectNatif(p); n != "" {
+				toutes = append(toutes, n)
+			}
 		}
 	}
 	for _, p := range toutes {
@@ -267,6 +327,7 @@ func decrire(d string) Jeu {
 	if m, _ := os.UserHomeDir(); m != "" && strings.HasPrefix(strings.ToLower(d), strings.ToLower(m)) {
 		j.Court = "…" + d[len(m):]
 	}
+	j.Sorte = sorteJeu(d, j.Nom)
 	j.Pause = existe(filepath.Join(d, dossierPause))
 	j.Installe = existe(filepath.Join(d, Fiche)) || j.Pause
 	if j.Installe {
@@ -275,6 +336,19 @@ func decrire(d string) Jeu {
 		}
 	}
 	return j
+}
+
+func sorteJeu(d, nom string) string {
+	switch nom {
+	case "VODKA":
+		if strings.Contains(strings.ToLower(strings.Join(moteurs(d), " ")), "continued") {
+			return "vodkac"
+		}
+		return "vodka"
+	case "Larp More Better":
+		return "lmb"
+	}
+	return strings.ToLower(nom)
 }
 
 var reVise = regexp.MustCompile(`"version"\s*:\s*"(\d+\.\d+\.\d+)`)
@@ -301,6 +375,10 @@ func exeLanceur(d string) string {
 		}
 	} else if nomJeu(d) == "Darner" {
 		pistes = []string{filepath.Join(filepath.Dir(d), "darner.exe")}
+	} else if nomJeu(d) == "Suspect" {
+		pistes = []string{filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs", "Suspect", "Suspect-Launcher.exe"), filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs", "Suspect", "VICtory-Suspect-Launcher.exe")}
+	} else if nomJeu(d) == "Mandy" {
+		pistes = []string{filepath.Join(d, "Mandy.exe"), filepath.Join(d, "mandy.exe")}
 	} else {
 		for _, x := range []string{d, filepath.Dir(d), filepath.Dir(filepath.Dir(d))} {
 			l, _ := os.ReadDir(x)

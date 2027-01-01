@@ -44,3 +44,21 @@ func TestDarner(t *testing.T) {
 	j := journauxDarner()
 	if len(j) != 2 || j[0] != `V:\Games\Grand Theft Auto VI\game\native` || j[1] != `C:\Users\quent\X\native` { t.Errorf("%q", j) }
 }
+
+func TestSuspectMandy(t *testing.T) {
+	r := t.TempDir()
+	m := func(p string) { p = filepath.Join(r, p); os.MkdirAll(filepath.Dir(p), 0o755); os.WriteFile(p, []byte("x"), 0o644) }
+	v := func(p, attendu, nom string) {
+		d := dossierJeu(filepath.Join(r, p))
+		if attendu == "" && d == "" { return }
+		if d != filepath.Join(r, attendu) || nomJeu(d) != nom { t.Errorf("%s : %s %s", p, d, nomJeu(d)) }
+	}
+	for _, x := range []string{"S/native/suspect-native.exe", "S/native/native/suspect-native.exe", "S/native/native/suspect_native.dll"} { m(x) }
+	for _, x := range []string{"S/native", "S/native/suspect-native.exe", "S/native/native", "S"} { v(x, "S/native/native", "Suspect") }
+	m("S2/native/suspect-native.exe"); v("S2/native", "", "")
+	m("M/leonida.exe"); m("M/Mandy.exe"); v("M", "M", "Mandy"); v("M/leonida.exe", "M", "Mandy"); m("M/native/leonida-native.exe"); v("M/native", "M", "Mandy"); v("M/native/leonida-native.exe", "M", "Mandy")
+	t.Setenv("APPDATA", filepath.Join(r, "ad"))
+	os.MkdirAll(filepath.Join(r, "ad", "app.mandy.launcher"), 0o755)
+	os.WriteFile(filepath.Join(r, "ad", "app.mandy.launcher", "launcher-config.json"), []byte(`{"paths":{"leonidaExe":"C:\\Mandy\\leonida.exe"},"installDir":"C:\\Mandy"}`), 0o644)
+	if d := dossierMandy(); d != `C:\Mandy\leonida.exe` { t.Error(d) }
+}

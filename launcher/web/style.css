@@ -98,6 +98,7 @@ button.et:hover{background:var(--survol)}
 .jeu.on .rond{border:8px solid var(--corail)}
 .jeu .c{flex:1;min-width:0}
 .jeu .nom{font-size:20px;font-weight:700}
+.jeu .dit{display:block;font-size:16px;color:var(--doux);line-height:1.35;margin:2px 0}
 .jeu .etat{font-size:14px;color:var(--vert)}
 .coupe{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .note{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-radius:16px;background:var(--note)}

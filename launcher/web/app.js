@@ -19,13 +19,14 @@ addEventListener('resize', taille); taille();
 const vue = (n) => `img/${E && E.reglages.langue !== 'fr' && !/^j_(labo|taxi|combat)/.test(n) ? 'en/' : ''}${n}.jpg`; // les écrans des applis : français, ou anglais pour les autres langues
 const mot = (k) => { const m = document.getElementById('mot'); m.textContent = T[k] ? t(k) : k; m.classList.add('la'); clearTimeout(minuteur); minuteur = setTimeout(() => m.classList.remove('la'), 5000); };
 const jeu = () => (E.jeux || []).find((j) => j.dossier === E.reglages.jeu);
-const aller = (e) => { ecran = e; S.sur = ''; S.menu = false; if (e === 'installer') S.pas = 1; document.getElementById('page').scrollTop = 0; dessiner(); if (e === 'depannage') controler(); if (e === 'envoye' || e === 'bug') suivre(); };
+const aller = (e) => { ecran = e; if (e === 'bonus') api('bonus', { cle: 'voir' }).then(() => setTimeout(async () => { if (ecran === 'bonus') { E = await api('etat'); dessiner(); } }, 2500)); S.sur = ''; S.menu = false; if (e === 'installer') S.pas = 1; document.getElementById('page').scrollTop = 0; dessiner(); if (e === 'depannage') controler(); if (e === 'envoye' || e === 'bug') suivre(); };
 const faire = async (q, d) => { const r = await api(q, d); if (r && r.erreur != null && !r.reglages) { if (r.erreur) mot(r.erreur); return null; } if (r && r.reglages) { E = r; dessiner(); } return r; };
 const NEUF = (a, b) => { const x = (a || '0').split('.').map(Number), y = (b || '0').split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 
 const APPLIS = [['hub', 'Bundle Vice', '#ffb38a', '#4a1d2b', 'j_menu'], ['empire', 'Vice Empire', '#ff8a99', '#4b1526', 'j_labo'], ['imo', 'Vice Imo', '#7fe0b4', '#0e3d31'], ['auto', 'Vice Auto', '#ffb46b', '#4a2408'], ['garage', 'Vice Garage', '#8fc6ff', '#10304f'], ['casino', 'Casino', '#d0b0ff', '#33175c', 'j_combat'], ['jobs', 'Vice Jobs', '#ffd866', '#4a3706', 'j_taxi'], ['bourse', 'apBourse', '#6fe3a0', '#0c3a24'], ['crypto', 'Vice Crypto', '#ffda00', '#3b2f00']];
 // Le journal des versions : [titre, clés]. Une nouvelle version s'ajoute en haut.
 const VERSIONS = [
+  { v: '3.0.2', nouveau: ['ga1', 'ga2', 'ga3', 'ga4', 'ga5', 'ga8', 'ga6', 'ga7', 'ga9'], corrige: ['gb1', 'gb4', 'gb2', 'gb3'], connu: ['gc3', 'gc2', 'gc1', 'fc3', 'dc2'] },
   { v: '3.0.1', nouveau: ['fa1', 'fa2', 'fa3'], corrige: ['fb1', 'fb5', 'fb6', 'fb7', 'fb2', 'fb3', 'fb4'], connu: ['fc3', 'fc2', 'fc1', 'dc2'] },
   { v: '3.0.0', nouveau: ['ea1', 'ea2', 'ea3', 'ea4', 'ea5', 'ea6', 'ea7', 'ea9', 'ea8'], corrige: ['eb1', 'eb2', 'eb3', 'eb4'], connu: ['ec1', 'dc2', 'x1', 'x2', 'x3', 'x4', 'x5'] },
   { v: '2.2.0', nouveau: ['da1', 'da2', 'da3', 'da4', 'da5', 'da6', 'da7', 'da8'], corrige: ['db1', 'db2', 'db3'], connu: ['dc1', 'dc2', 'x1', 'x2', 'x3', 'x4', 'x5'] },
@@ -33,12 +34,12 @@ const VERSIONS = [
   { v: '2.0.0', nouveau: ['v1', 'v2', 'v3', 'v4', 'v5'] }];
 const CREDITS = [
   ['gTrad', [['Русский', 'yukisleep', '', 'k26'], ['简体中文', 'GANK2022', '', 'k27'], ['Türkçe', 'Saempty', '', 'k28']]],
-  ['gMoteur', [['VISE', 'letilav0', 'MIT', 'k1'], ['Kerosene', 'ACDevkit', 'MIT', 'k2'], ['ViceHook', 'Ethan Aldrich', 'MIT', 'k3'], ['Luau', 'Roblox, Lua.org', 'MIT', 'k4']]],
-  ['gApplis', [['Vice Drugs', 'Sylvester, Vito98', 'CC BY-NC 4.0', 'k5'], ['Vice Imo', 'Yasuyoshi, Vito98', 'MIT', 'k6'], ['Vice Crypto', 'Yasuyoshi', '', 'k31'], ['Vice Living', 'pictoe', '', 'k7'], ['AUTOVice', 'GusM', '', 'k8'], ["Vente d'armes 2.35", 'THUOT', 'CC BY-NC 4.0', 'k9'], ['Bank Heist Mod 1.0.4', 'SIEMIPIER', 'MIT', 'k10'], ['phone-kit', 'dazacode', 'MIT, Apache 2.0', 'k11'], ['vise-trailer', 'bagelshootingvertigo', '', 'k11'], ['Palmshift', 'Piixell', '', 'k11'], ['x3GPS 0.4.0', 'Alexr03', 'MIT', 'k32'], ['Pump & Dump', '', '', 'k12']]],
+  ['gMoteur', [['VISE', 'letilav0', 'MIT', 'k1'], ['Kerosene', 'ACDevkit', 'MIT', 'k2'], ['No Restricted Areas', 'artinMirzay, ACDevkit, fxceless', 'MIT', 'k35'], ['ViceHook', 'Ethan Aldrich', 'MIT', 'k3'], ['Luau', 'Roblox, Lua.org', 'MIT', 'k4']]],
+  ['gApplis', [['Vice Drugs', 'Sylvester, Vito98', 'CC BY-NC 4.0', 'k5'], ['Vice Imo', 'Yasuyoshi, Vito98', 'MIT', 'k6'], ['Vice Crypto', 'Yasuyoshi', '', 'k31'], ['Vice Living', 'pictoe', '', 'k7'], ['AUTOVice', 'GusM', '', 'k8'], ["Vente d'armes 2.35", 'THUOT', 'CC BY-NC 4.0', 'k9'], ['Bank Heist Mod 1.0.4', 'SIEMIPIER', 'MIT', 'k10'], ['phone-kit', 'dazacode', 'MIT, Apache 2.0', 'k11'], ['vise-trailer', 'bagelshootingvertigo', '', 'k11'], ['Palmshift', 'Piixell', '', 'k11'], ['x3GPS 0.4.0', 'Alexr03', 'MIT', 'k32'], ['NO RUBBERBANDING 1.0.3', 'Hotline', 'MIT', 'k33'], ['Fair Races', 'Glenn McClelland', 'MIT', 'k34'], ['Pump & Dump', '', '', 'k12']]],
   ['gJeux', [['VC Network', 'ADR821', 'GPL 3.0', 'k13'], ['PandaMart', 'Leering', 'MIT', 'k13'], ['Tee Time 0.7.5', 'Vadim Pavliukevich', '', 'k14'], ['Fight Club VI', 'eyedeuh', '', 'k15']]],
   ['gDonnees', [['GTA VI Landmarks Data', 'gtadb.org', 'CC BY 4.0', 'k16'], ['Open All Interiors', 'AvixWinner', '', 'k17'], ['rage.tools', 'rage.tools', '', 'k17'], ['GTA VI Data Dumps', 'DurtyFree', '', 'k18'], ['Open GTA 6 Map', 'fbritoferreira', 'CC BY 4.0', 'k19']]],
   ['gVisuel', [['Lucide', 'Lucide', 'ISC', 'k20'], ['Phosphor', 'Phosphor', 'MIT', 'k21'], ['Barlow', 'Jeremy Tribby', 'OFL 1.1', 'k22'], ['Manrope', 'The Manrope Project Authors', 'OFL 1.1', 'k22'], ['Inter', 'Rasmus Andersson', 'OFL 1.1', 'k22'], ['Fira Sans', 'Carrois Corporate, Mozilla', 'OFL 1.1', 'k29'], ['Noto Sans SC', 'Adobe, Google', 'OFL 1.1', 'k30'], ['Eadweard Muybridge', '', '@domaine', 'k23'], ['MakeHuman, MPFB', 'Carnegie Mellon University', 'CC0', 'k24'], ['go-webview2', 'jchv', 'MIT', 'k25']]]];
-const NAV = [['accueil', 'accueil'], ['decouvrir', 'decouvrir'], ['nouveautes', 'nouv'], ['depannage', 'aide']];
+const NAV = [['accueil', 'accueil'], ['decouvrir', 'decouvrir'], ['nouveautes', 'nouv'], ['bonus', 'bonus'], ['depannage', 'aide']];
 const ONGLETS = ['depannage', 'bug', 'traduire', 'credits']; // les pages de l'aide
 const PERE = { progression: 'accueil', termine: 'accueil', installer: 'accueil', envoye: 'depannage', bug: 'depannage', traduire: 'depannage', credits: 'depannage' };
 const COEUR = 'M12 21C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 21z', DROITE = 'M9 5l7 7-7 7', GAUCHE = 'M15 5l-7 7 7 7', PLUS = 'M12 5v14M5 12h14', LUNE = 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', SOLEIL = 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19';
@@ -78,7 +79,7 @@ P.accueil = () => {
 P.installer = () => {
   const j = jeu(), r = E.reglages, cases = [['Bundle Vice', 'pBundle', true], ['VISE', 'pVise', true], ['Kerosene', 'pKero', r.kerosene, 'kerosene'], [t('pPhotosNom'), 'pPhotos', r.photos, 'photos']], deux = S.pas === 2 && j;
   const quoi = t(j && j.installe ? (j.version && NEUF(NEUF(E.enligne, E.bundle) ? E.enligne : E.bundle, j.version) ? 'mettreAJour' : 'reinstaller') : 'installer');
-  const un = () => [h('div', { c: 'col', style: 'gap:12px' }, (E.jeux || []).map((x) => h('button', { c: 'jeu' + (x === j ? ' on' : ''), 'aria-pressed': String(x === j), title: x.dossier, clic: () => faire('jeu', { jeu: x.dossier }) }, h('span', { c: 'rond' }), h('span', { c: 'c' }, h('span', { c: 'nom' }, x.nom), h('span', { c: 'pale coupe' }, x.court)), h('span', { c: 'etat' }, x.pause ? t('enPause') : x.installe ? t('dejaInstalle') + (x.version ? ' ' + x.version : '') : t('trouve'))))),
+  const un = () => [h('div', { c: 'col', style: 'gap:12px' }, (E.jeux || []).map((x) => h('button', { c: 'jeu' + (x === j ? ' on' : ''), 'aria-pressed': String(x === j), title: x.dossier, clic: () => faire('jeu', { jeu: x.dossier }) }, h('span', { c: 'rond' }), h('span', { c: 'c' }, h('span', { c: 'nom' }, nomJeu(x)), h('span', { c: 'dit' }, t('lx_' + x.sorte)), h('span', { c: 'pale coupe' }, x.court)), h('span', { c: 'etat' }, x.pause ? t('enPause') : x.installe ? t('dejaInstalle') + (x.version ? ' ' + x.version : '') : t('trouve'))))),
     h('div', { c: 'ligne', style: 'gap:28px;flex-wrap:wrap' }, h('button', { c: 'lien', clic: () => faire('dossier') }, t((E.jeux || []).length ? 'pasLa' : 'autreDossier')), h('button', { c: 'lien', clic: () => faire('chercher') }, t('chercherEncore'))),
     h('div', { c: 'note', id: 'avant' }, ic('M12 3L2 20h20zM12 10v4M12 17v.01', 26, 2.2), h('div', { style: 'flex:1;min-width:0' }, h('b', {}, t('avTitre')), h('span', {}, t('avTexte')))),
     h('div', { c: 'pied' }, h('button', { c: 'b or gros', id: 'suite', disabled: !j, clic: () => { S.pas = 2; document.getElementById('page').scrollTop = 0; dessiner(); } }, t('continuer')), h('span', { c: 'doux' }, t('instIntro')))];
@@ -165,9 +166,35 @@ P.credits = () => h('div', { c: 'page' }, onglets(), h('div', {}, h('h1', {}, t(
   CREDITS.map((g) => h('section', { c: 'col', style: 'gap:10px' }, h('h2', {}, t(g[0])), h('div', { c: 'gens' }, g[1].map((x) => h('div', {}, h('b', {}, x[0]), x[1] && x[1] !== x[0] && h('div', { style: 'color:var(--accent);font-weight:600' }, x[1]), h('p', { c: 'doux', style: 'font-size:15px' }, t(x[3])), x[2] && h('div', { c: 'pale' }, x[2][0] === '@' ? t(x[2].slice(1)) : x[2])))))),
   h('div', { c: 'ligne', style: 'flex-wrap:wrap' }, h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'licences' }) }, t('licences')), h('button', { c: 'b', clic: () => faire('ouvrir', { cle: 'github' }) }, t('siteMod'))), h('p', { c: 'pale' }, t('rockstar')));
 
+// Les mods bonus : ceux d'autres auteurs, pris sur leur page GitHub. Installer, mettre à jour ou retirer en un clic.
+P.bonus = () => {
+  const L = E.jeux || [], x = E.tache, occupe = x && !x.finie && x.quoi === 'bonus'; S.ou = S.ou || {};
+  const carte = (b) => {
+    const j = L.find((y) => y.dossier === S.ou[b.id]) || jeu() || L[0], la = j ? b.installe[j.dossier] || '' : '', plug = b.sorte === 'plugins';
+    const neuf = la && b.enligne && NEUF(b.enligne, la), sans = !j || plug && !j.vise, sur = 'x' + b.id;
+    return h('section', { c: 'boite' }, h('div', { c: 'ligne entre', style: 'flex-wrap:wrap' }, h('div', { style: 'min-width:0' }, h('h2', {}, b.nom), h('span', { c: 'pale' }, t('bonusDe', b.auteur) + (b.licence ? ' · ' + b.licence : ''))),
+      h('span', { c: 'etq', style: neuf ? 'background:var(--orange);color:var(--sur)' : la ? '' : 'background:var(--barre);color:var(--prune)' }, neuf ? t('bonusNeuf', b.enligne) : la ? t(plug ? 'bonusInstalle' : 'bonusOuvertLe', la) : t('bonusPas'))),
+      h('p', { c: 'doux' }, t('bx_' + b.id)),
+      L.length > 0 && h('div', { c: 'col', style: 'gap:8px' }, h('b', { style: 'font-size:15px' }, t('bonusSur')), h('div', { c: 'puces', role: 'group', 'aria-label': t('bonusSur') }, L.map((y) => h('button', { c: y === j ? 'on' : '', 'aria-pressed': String(y === j), title: y.dossier, disabled: occupe, clic: () => { S.ou[b.id] = y.dossier; S.sur = ''; dessiner(); } }, nomJeu(y) + (b.installe[y.dossier] ? ' ✓' : ''))))),
+      !plug && j && h('p', { c: 'pale', style: 'font-size:15px' }, t('bonusSien', nomJeu(j))),
+      h('div', { c: 'ligne', style: 'flex-wrap:wrap' },
+        h('button', { c: 'b or', disabled: occupe || sans, clic: () => bonus('installer', b.id, j.dossier) }, t(!la ? 'installer' : neuf ? 'mettreAJour' : plug ? 'reinstaller' : 'bonusRouvrir')),
+        la && h('button', { c: 'b', disabled: occupe, clic: () => { if (S.sur !== sur) { S.sur = sur; dessiner(); } else { S.sur = ''; bonus('retirer', b.id, j.dossier); } } }, t(S.sur === sur ? 'confirmer' : 'bonusRetirer')),
+        h('button', { c: 'lien', clic: () => faire('bonus', { cle: 'page', nom: b.id }) }, t('bonusPage'))),
+      j && plug && !j.vise && h('p', { c: 'pale', style: 'font-size:15px' }, t('bonusSansVise')));
+  };
+  return h('div', { c: 'page' }, h('div', {}, h('h1', {}, t('bonus')), h('p', { c: 'intro' }, t('bonusIntro'))), !L.length && h('p', {}, t('aucunJeu')),
+    occupe && h('div', { c: 'col', style: 'gap:8px' }, h('div', { c: 'barre', role: 'progressbar', 'aria-valuenow': x.pct }, h('div', { style: `width:${x.pct}%` })), h('span', { c: 'pale coupe' }, x.journal.slice(-1)[0] || '')),
+    h('div', { c: 'deux2' }, (E.bonus || []).map(carte)),
+    h('p', { c: 'rappel' }, ic('M12 3L2 20h20zM12 10v4M12 17v.01', 20, 2.2), h('span', {}, t('bonusAvert'))));
+};
+
 const leBug = () => ({ sujet: SUJETS()[S.sujet], quoi: S.quoi, avant: S.avant });
 const sauve = async (cle, nom) => { if (await faire('sauvegarde', { cle, nom })) mot(cle === 'supprimer' ? 'sauveEffacee' : 'sauvePrete'); };
+const nomJeu = (x) => x.sorte === 'vodkac' ? 'VODKA Continued' : x.nom;
 const jouer = () => faire('jouer');
+const enCours = () => E.tache && !E.tache.finie && E.tache.quoi !== 'bonus';
+const bonus = async (cle, nom, jeu) => { const r = await faire('bonus', { cle, nom, jeu }); if (r && (cle === 'installer' || cle === 'retirer')) suivreTache(); };
 const lancer = async (q) => { const r = await faire(q); if (r) { ecran = 'progression'; dessiner(); suivreTache(); } };
 const installer = () => lancer('installer');
 let suivi = false;
@@ -177,10 +204,10 @@ async function suivreTache() {
     await new Promise((r) => setTimeout(r, 350));
     E = await api('etat');
     if (!E.tache || E.tache.finie) break;
-    if (ecran === 'progression') dessiner();
+    if (ecran === 'progression' || ecran === 'bonus') dessiner();
   }
   suivi = false;
-  if (ecran === 'progression' && E.tache && E.tache.code === 0) { dessiner(); setTimeout(() => { if (ecran === 'progression') aller('termine'); }, 700); } else dessiner();
+  if (ecran === 'bonus') { if (E.tache && E.tache.message) mot(E.tache.message); dessiner(); } else if (ecran === 'progression' && E.tache && E.tache.code === 0) { dessiner(); setTimeout(() => { if (ecran === 'progression') aller('termine'); }, 700); } else dessiner();
 }
 async function controler() { if (!jeu()) return; const c = await api('verifier'); if (Array.isArray(c)) { S.controles = c; if (ecran === 'depannage') dessiner(); } }
 async function suivre() { const r = await api('suivre'); if (r.reglages) { E = r; if (ecran === 'envoye') dessiner(); } }
@@ -192,8 +219,8 @@ function dessiner() {
   document.documentElement.classList.toggle('nuit', nuit); dessin(document.getElementById('decor'), 'scene'); dessin(COTE.firstChild, 'cote');
   const nav = document.getElementById('nav'), page = document.getElementById('page'), foc = document.activeElement && document.activeElement.id, haut = page.scrollTop, qui = PERE[ecran] || ecran;
   document.body.classList.toggle('mer', ecran === 'accueil');
-  const lien = (k, texte, ...x) => h('button', { c: 'l' + (k === qui ? ' on' : ''), 'data-p': k, 'aria-current': k === qui ? 'page' : null, clic: () => { if (k === 'decouvrir') S.fiche = false; aller(k === 'accueil' && E.tache && !E.tache.finie ? 'progression' : k); } }, x, texte && t(texte));
-  nav.replaceChildren(h('button', { c: 'logo', 'aria-label': t('accueil'), clic: () => aller(E.tache && !E.tache.finie ? 'progression' : 'accueil') }, h('img', { src: 'img/ic_hub.png', alt: '' }), h('span', {}, 'Bundle Vice')), ...NAV.map((n) => lien(n[0], n[1])),
+  const lien = (k, texte, ...x) => h('button', { c: 'l' + (k === qui ? ' on' : ''), 'data-p': k, 'aria-current': k === qui ? 'page' : null, clic: () => { if (k === 'decouvrir') S.fiche = false; aller(k === 'accueil' && enCours() ? 'progression' : k); } }, x, texte && t(texte));
+  nav.replaceChildren(h('button', { c: 'logo', 'aria-label': t('accueil'), clic: () => aller(enCours() ? 'progression' : 'accueil') }, h('img', { src: 'img/ic_hub.png', alt: '' }), h('span', {}, 'Bundle Vice')), ...NAV.map((n) => lien(n[0], n[1])),
     h('div', { c: 'fin' }, h('button', { c: 'l', title: t('donTitre'), 'aria-label': t('donTitre'), clic: () => aller('credits') }, ic(COEUR, 20, 2.3)), h('button', { c: 'l', id: 'nuit', title: t('oSombre'), 'aria-label': t('oSombre'), 'aria-pressed': String(nuit), clic: () => faire('option', { cle: 'sombre', oui: !nuit }) }, ic(nuit ? SOLEIL : LUNE, 20, 2.3)), h('button', { c: 'l', id: 'langueLauncher', 'aria-expanded': String(S.menu), 'aria-label': t('langueLauncher'), clic: () => { S.menu = !S.menu; dessiner(); } }, LG[E.reglages.langue], ic('M6 9l6 6 6-6', 16, 2.8)), lien('reglages', 'reglages')),
     ...(S.menu ? [h('div', { c: 'langues', role: 'group', 'aria-label': t('langueLauncher') }, Object.keys(LG).map((g) => h('button', { c: g === E.reglages.langue ? 'on' : '', 'aria-pressed': String(g === E.reglages.langue), clic: () => { S.menu = false; faire('langue', { langue: g }); } }, LG[g])), h('button', { c: 'plus', clic: () => aller('traduire') }, ic(PLUS, 18, 3), t('ajouterLangue')))] : []));
   page.replaceChildren(P[ecran]());
@@ -208,6 +235,6 @@ addEventListener('keydown', (e) => { if (S.menu && e.key === 'Escape') fermer();
   T = await (await fetch('textes.json')).json();
   E = await api('etat');
   dessiner();
-  if (E.tache && !E.tache.finie) { ecran = 'progression'; suivreTache(); }
+  if (enCours()) { ecran = 'progression'; suivreTache(); }
   setTimeout(async () => { if (ecran === 'accueil') { E = await api('etat'); dessiner(); } }, 4000); // la version en ligne arrive un peu après
 })();

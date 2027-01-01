@@ -41,3 +41,16 @@ func fenetre(adresse string) {
 	select {}
 }
 func barreTitre(bool) {}
+
+// Pour les essais : la « corbeille » est un dossier à côté.
+func corbeille(l []string) error {
+	for _, f := range l {
+		d := filepath.Join(filepath.Dir(f), ".corbeille")
+		os.MkdirAll(d, 0o755)
+		if e := os.Rename(f, filepath.Join(d, filepath.Base(f))); e != nil {
+			return e
+		}
+	}
+	fait = append(fait, "corbeille")
+	return nil
+}

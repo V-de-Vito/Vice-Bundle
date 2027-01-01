@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	Version = "2.0.1"
+	Version = "2.0.2"
 	Titre   = "Bundle Vice"
 )
 
@@ -45,6 +45,7 @@ type etatComplet struct {
 	Copie      bool         `json:"copieLa"`
 	Sauves     []Sauvegarde `json:"sauves"`
 	Attente    bool         `json:"sauveAttente"`
+	Bonus      []EtatBonus  `json:"bonus"`
 }
 
 var (
@@ -86,7 +87,7 @@ func etat() etatComplet {
 	}
 	verrou.Unlock()
 	return etatComplet{Reglages: regl, Jeux: jeux, Bundle: versionDe(dossierBundle()), Enligne: enligne, Relais: relais() != "", Launcher: Version,
-		Redemarrer: taille != 0 && tailleExe() != 0 && tailleExe() != taille, Tache: t, Copie: estDossier(filepath.Join(donnees(), "Copie")), Sauves: sauvesDe(regl.Jeu), Attente: regl.Jeu != "" && sauveAttente(regl.Jeu)}
+		Redemarrer: taille != 0 && tailleExe() != 0 && tailleExe() != taille, Tache: t, Copie: estDossier(filepath.Join(donnees(), "Copie")), Sauves: sauvesDe(regl.Jeu), Attente: regl.Jeu != "" && sauveAttente(regl.Jeu), Bonus: etatsBonus(jeux)}
 }
 
 type demande struct {
@@ -204,6 +205,33 @@ func traiter(quoi string, d demande) any {
 		}
 		f := map[string]func(*Tache, string) int{"installer": faireInstallation, "retirer": faireRetrait, "retour": faireRetour}[quoi]
 		return lance(lancerTache(quoi, func(t *Tache) int { c := f(t, jeu); rafraichir(); return c }))
+	case "bonus": // cle : voir, installer, retirer, page ; nom : le mod
+		switch d.Cle {
+		case "voir":
+			go lireEnligne()
+		case "page":
+			if b, ok := trouverBonus(d.Nom); ok {
+				ouvrir(github() + "/" + b.Depot)
+			}
+		case "installer", "retirer":
+			if _, ok := trouverBonus(d.Nom); !ok {
+				return map[string]string{"erreur": "inconnu"}
+			}
+			ou := ""
+			for _, j := range jeux { // un lanceur que le launcher a trouvé, jamais un autre dossier
+				if j.Dossier == d.Jeu {
+					ou = j.Dossier
+				}
+			}
+			if ou == "" {
+				return map[string]string{"erreur": "pasDeJeu"}
+			}
+			f, id := faireBonus, d.Nom
+			if d.Cle == "retirer" {
+				f = retirerBonus
+			}
+			return lance(lancerTache("bonus", func(t *Tache) int { return f(t, ou, id) }))
+		}
 	case "verifier":
 		if jeu == "" {
 			return map[string]string{"erreur": "pasDeJeu"}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -98,7 +99,7 @@ func jeuOuvert() bool {
 	defer windows.CloseHandle(s)
 	var p windows.ProcessEntry32
 	p.Size = uint32(unsafe.Sizeof(p))
-	nom := map[string]string{"VODKA": "vodka", "Tequila": "tequila", "Coroq": "coroq", "Darner": "darner"}[nomJeu(regl.Jeu)]
+	nom := map[string]string{"VODKA": "vodka", "Tequila": "tequila", "Coroq": "coroq", "Darner": "darner", "Suspect": "suspect", "Mandy": "leonida"}[nomJeu(regl.Jeu)]
 	if nom == "" {
 		nom = "larp"
 	}
@@ -209,3 +210,15 @@ func fenetre(adresse string) {
 	w.Run()
 }
 
+
+// Vers la corbeille de Windows, jamais effacé pour de bon. Les chemins passent par une variable, pas par la commande.
+func corbeille(l []string) error {
+	c := exec.Command(powershell(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+		`Add-Type -AssemblyName Microsoft.VisualBasic; foreach ($f in ($env:VB_CORBEILLE -split "`+"`"+`n")) { if ($f -and (Test-Path -LiteralPath $f -PathType Leaf)) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($f, 'OnlyErrorDialogs', 'SendToRecycleBin') } }; if (($env:VB_CORBEILLE -split "`+"`"+`n") | Where-Object { $_ -and (Test-Path -LiteralPath $_) }) { exit 1 }`)
+	c.Env = append(os.Environ(), "VB_CORBEILLE="+strings.Join(l, "\n"))
+	cacher(c)
+	if e := c.Run(); e != nil {
+		return errors.New(tr("bonusCorbeille"))
+	}
+	return nil
+}
